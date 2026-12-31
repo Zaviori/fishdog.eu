@@ -15,7 +15,6 @@
   nav a[aria-current] { border-color: currentColor; font-weight: 600; }
   main h2:first-child { margin-top: 0; }
   section { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; scroll-margin-top: 1rem; }
-  .bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
   section p { margin: .8rem 0 0; }
   code { background: #eee; border-radius: 4px; padding: .1em .35em; font-size: .88em; overflow-wrap: anywhere; }
   button { font: inherit; font-size: .85rem; padding: .25rem .7rem; border: 1px solid #bbb; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
@@ -32,6 +31,10 @@
   .player span { overflow-wrap: anywhere; } .player small { margin-left: auto; white-space: nowrap; }
   .player.out span { text-decoration: line-through; }
   .cmd { display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem; margin: .2rem 0 .8rem; }
+  .copy { border: 0; padding: 0; font-size: inherit; white-space: normal; text-align: left; }
+  .copy code::after { content: "\29C9"; margin-left: .5em; opacity: .45; }
+  .copy:hover code { outline: 1px solid currentColor; } .copy:hover code::after { opacity: 1; }
+  .copy.done code::after { content: "\2713 copied"; opacity: 1; } .copy.failed code::after { content: "copy failed"; opacity: 1; }
   @media (prefers-color-scheme: dark) { body { color: #ddd; background: #161616; } a { color: #8ab4f8; } section, nav a, fieldset, #recreate { border-color: #333; } code { background: #2a2a2a; } button { border-color: #555; } }
   @media (max-width: 720px) {
     .layout { display: block; }
@@ -43,7 +46,8 @@
 <body>
 <h1>Pickup bot commands</h1>
 <p>Examples for every command of the pickup bot. Commands with <code>!</code> and slash commands do the same thing;
-<code>=</code> joins the two forms. Replace <code>pickup</code>, <code>@foo</code> and the other example names with your own.</p>
+<code>=</code> joins the two forms. Replace <code>pickup</code>, <code>@foo</code> and the other example names with your own.
+Click a command to copy it.</p>
 <div class="layout">
 <nav aria-label="Commands">
 <div><strong>Basics</strong>
@@ -75,745 +79,347 @@
 <main>
 <h2>Basics</h2>
 <section id="basics-join-and-leave-a-queue">
-<div class="bar"><h3>Join and leave a queue</h3><button type="button">Copy for Discord</button></div>
+<h3>Join and leave a queue</h3>
 <p><strong>Join</strong><br>
-<code>++</code> – join the default queues<br>
-<code>+pickup</code> – join only pickup</p>
+<button type="button" class="copy" title="Copy"><code>++</code></button> – join the default queues<br>
+<button type="button" class="copy" title="Copy"><code>+pickup</code></button> – join only pickup</p>
 <p><strong>Leave</strong><br>
-<code>--</code> – leave all queues<br>
-<code>-pickup</code> – leave only pickup</p>
+<button type="button" class="copy" title="Copy"><code>--</code></button> – leave all queues<br>
+<button type="button" class="copy" title="Copy"><code>-pickup</code></button> – leave only pickup</p>
 <p><strong>See who is waiting</strong><br>
-<code>!who</code></p>
+<button type="button" class="copy" title="Copy"><code>!who</code></button></p>
 <p><strong>The match started?</strong><br>
-React with ☑ or type <code>!r</code> to check in.</p>
-<pre hidden>**🎮 The basics: join and leave a queue**
-
-**Join**
-`++` – join the default queues
-`+pickup` – join only pickup
-
-**Leave**
-`--` – leave all queues
-`-pickup` – leave only pickup
-
-**See who is waiting**
-`!who`
-
-**The match started?**
-React with ☑ or type `!r` to check in.</pre>
+React with ☑ or type <button type="button" class="copy" title="Copy"><code>!r</code></button> to check in.</p>
 </section>
 <h2>Everyone</h2>
 <section id="joining-queues">
-<div class="bar"><h3>Joining queues</h3><button type="button">Copy for Discord</button></div>
+<h3>Joining queues</h3>
 <p><strong>I want to play, any queue is fine</strong><br>
-<code>++</code> = <code>/add</code></p>
+<button type="button" class="copy" title="Copy"><code>++</code></button> = <button type="button" class="copy" title="Copy"><code>/add</code></button></p>
 <p><strong>I only want to play pickup, or pickup and split</strong><br>
-<code>+pickup</code> = <code>/add queues:pickup</code><br>
-<code>+pickup split</code> = <code>/add queues:pickup split</code></p>
+<button type="button" class="copy" title="Copy"><code>+pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/add queues:pickup</code></button><br>
+<button type="button" class="copy" title="Copy"><code>+pickup split</code></button> = <button type="button" class="copy" title="Copy"><code>/add queues:pickup split</code></button></p>
 <p><strong>I&#x27;m surely playing: keep me in for 2 hours, even if I go offline</strong><br>
-<code>+++</code> for all default queues, <code>++pickup</code> for one queue</p>
+<button type="button" class="copy" title="Copy"><code>+++</code></button> for all default queues, <button type="button" class="copy" title="Copy"><code>++pickup</code></button> for one queue</p>
 <p><strong>I have to go</strong><br>
-<code>--</code> = <code>/remove</code> – leave all queues<br>
-<code>-pickup</code> = <code>/remove queues:pickup</code> – leave only pickup</p>
+<button type="button" class="copy" title="Copy"><code>--</code></button> = <button type="button" class="copy" title="Copy"><code>/remove</code></button> – leave all queues<br>
+<button type="button" class="copy" title="Copy"><code>-pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/remove queues:pickup</code></button> – leave only pickup</p>
 <p><strong>Who is waiting to play?</strong><br>
-<code>!who</code> = <code>/who</code><br>
-<code>!who pickup</code> = <code>/who queues:pickup</code></p>
+<button type="button" class="copy" title="Copy"><code>!who</code></button> = <button type="button" class="copy" title="Copy"><code>/who</code></button><br>
+<button type="button" class="copy" title="Copy"><code>!who pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/who queues:pickup</code></button></p>
 <p><strong>Which queues are there?</strong><br>
-<code>!queues</code> = <code>/queue list</code></p>
+<button type="button" class="copy" title="Copy"><code>!queues</code></button> = <button type="button" class="copy" title="Copy"><code>/queue list</code></button></p>
 <p><strong>We need more players, ping people</strong><br>
-<code>!promote pickup</code> = <code>/promote queue:pickup</code></p>
+<button type="button" class="copy" title="Copy"><code>!promote pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/promote queue:pickup</code></button></p>
 <p><strong>Get pinged when a queue is promoted, or stop it</strong><br>
-<code>/subscribe queues:pickup</code><br>
-<code>/unsubscribe queues:pickup</code></p>
+<button type="button" class="copy" title="Copy"><code>/subscribe queues:pickup</code></button><br>
+<button type="button" class="copy" title="Copy"><code>/unsubscribe queues:pickup</code></button></p>
 <p><strong>What are the rules of this queue?</strong> (sent by DM)<br>
-<code>/help queue:pickup</code></p>
-<pre hidden>**🎮 Joining and leaving queues**
-
-**I want to play, any queue is fine**
-`++` = `/add`
-
-**I only want to play pickup, or pickup and split**
-`+pickup` = `/add queues:pickup`
-`+pickup split` = `/add queues:pickup split`
-
-**I&#x27;m surely playing: keep me in for 2 hours, even if I go offline**
-`+++` for all default queues, `++pickup` for one queue
-
-**I have to go**
-`--` = `/remove` – leave all queues
-`-pickup` = `/remove queues:pickup` – leave only pickup
-
-**Who is waiting to play?**
-`!who` = `/who`
-`!who pickup` = `/who queues:pickup`
-
-**Which queues are there?**
-`!queues` = `/queue list`
-
-**We need more players, ping people**
-`!promote pickup` = `/promote queue:pickup`
-
-**Get pinged when a queue is promoted, or stop it**
-`/subscribe queues:pickup`
-`/unsubscribe queues:pickup`
-
-**What are the rules of this queue?** (sent by DM)
-`/help queue:pickup`</pre>
+<button type="button" class="copy" title="Copy"><code>/help queue:pickup</code></button></p>
 </section>
 <section id="personal-settings">
-<div class="bar"><h3>Personal settings</h3><button type="button">Copy for Discord</button></div>
+<h3>Personal settings</h3>
 <p><strong>I can play for one more hour, then remove me</strong><br>
-<code>!expire 1h</code> = <code>/expire duration:1h</code></p>
+<button type="button" class="copy" title="Copy"><code>!expire 1h</code></button> = <button type="button" class="copy" title="Copy"><code>/expire duration:1h</code></button></p>
 <p><strong>How long until I&#x27;m removed?</strong><br>
-<code>!expire</code> = <code>/expire</code></p>
+<button type="button" class="copy" title="Copy"><code>!expire</code></button> = <button type="button" class="copy" title="Copy"><code>/expire</code></button></p>
 <p><strong>Always remove me after 2 hours</strong><br>
-<code>/expire_default duration:2h</code></p>
+<button type="button" class="copy" title="Copy"><code>/expire_default duration:2h</code></button></p>
 <p><strong>Always remove me when I go AFK instead</strong><br>
-<code>/expire_default afk:True</code></p>
+<button type="button" class="copy" title="Copy"><code>/expire_default afk:True</code></button></p>
 <p><strong>Back to the channel&#x27;s normal time</strong><br>
-<code>/expire_default clear:True</code></p>
+<button type="button" class="copy" title="Copy"><code>/expire_default clear:True</code></button></p>
 <p><strong>I&#x27;m closing Discord but still want to play</strong><br>
-<code>!ao</code> = <code>/allow_offline</code> – you stay in the queues until the next match, use it again to turn it off</p>
+<button type="button" class="copy" title="Copy"><code>!ao</code></button> = <button type="button" class="copy" title="Copy"><code>/allow_offline</code></button> – you stay in the queues until the next match, use it again to turn it off</p>
 <p><strong>I&#x27;m getting coffee, check me in if the match starts</strong><br>
-<code>!ar 10m</code> = <code>/auto_ready duration:10m</code> – use it again to turn it off</p>
+<button type="button" class="copy" title="Copy"><code>!ar 10m</code></button> = <button type="button" class="copy" title="Copy"><code>/auto_ready duration:10m</code></button> – use it again to turn it off</p>
 <p><strong>Stop or start the bot&#x27;s DMs when a match starts</strong><br>
-<code>/switch_dms</code></p>
+<button type="button" class="copy" title="Copy"><code>/switch_dms</code></button></p>
 <p><strong>Put the starting rating in front of my nick</strong><br>
-<code>/nick nick:foo</code></p>
-<pre hidden>**⚙️ Personal settings**
-
-**I can play for one more hour, then remove me**
-`!expire 1h` = `/expire duration:1h`
-
-**How long until I&#x27;m removed?**
-`!expire` = `/expire`
-
-**Always remove me after 2 hours**
-`/expire_default duration:2h`
-
-**Always remove me when I go AFK instead**
-`/expire_default afk:True`
-
-**Back to the channel&#x27;s normal time**
-`/expire_default clear:True`
-
-**I&#x27;m closing Discord but still want to play**
-`!ao` = `/allow_offline` – you stay in the queues until the next match, use it again to turn it off
-
-**I&#x27;m getting coffee, check me in if the match starts**
-`!ar 10m` = `/auto_ready duration:10m` – use it again to turn it off
-
-**Stop or start the bot&#x27;s DMs when a match starts**
-`/switch_dms`
-
-**Put the starting rating in front of my nick**
-`/nick nick:foo`</pre>
+<button type="button" class="copy" title="Copy"><code>/nick nick:foo</code></button></p>
 </section>
 <section id="playing-a-match">
-<div class="bar"><h3>Playing a match</h3><button type="button">Copy for Discord</button></div>
+<h3>Playing a match</h3>
 <p><strong>The match started, I&#x27;m here</strong><br>
-<code>!r</code> = <code>/ready</code>, or react with ☑</p>
+<button type="button" class="copy" title="Copy"><code>!r</code></button> = <button type="button" class="copy" title="Copy"><code>/ready</code></button>, or react with ☑</p>
 <p><strong>I can&#x27;t play after all</strong><br>
-<code>!nr</code> = <code>/notready</code>, if the queue allows it</p>
+<button type="button" class="copy" title="Copy"><code>!nr</code></button> = <button type="button" class="copy" title="Copy"><code>/notready</code></button>, if the queue allows it</p>
 <p><strong>Which matches are running, and what is their number?</strong><br>
-<code>!matches</code> = <code>/matches</code></p>
+<button type="button" class="copy" title="Copy"><code>!matches</code></button> = <button type="button" class="copy" title="Copy"><code>/matches</code></button></p>
 <p><strong>Who is in my team?</strong><br>
-<code>!teams</code> = <code>/teams</code></p>
+<button type="button" class="copy" title="Copy"><code>!teams</code></button> = <button type="button" class="copy" title="Copy"><code>/teams</code></button></p>
 <p><strong>I have to leave, can someone take my place?</strong><br>
-<code>!subme</code> = <code>/subme</code></p>
+<button type="button" class="copy" title="Copy"><code>!subme</code></button> = <button type="button" class="copy" title="Copy"><code>/subme</code></button></p>
 <p><strong>I&#x27;ll play instead of Foo</strong><br>
-<code>!subfor @foo</code> = <code>/subfor player:@foo</code></p>
+<button type="button" class="copy" title="Copy"><code>!subfor @foo</code></button> = <button type="button" class="copy" title="Copy"><code>/subfor player:@foo</code></button></p>
 <p><strong>Most of us want to start over, let&#x27;s vote</strong> (only if turned on for the queue)<br>
-<code>!voteredo</code> = <code>/voteredo</code> – at least 80% of the players have to agree<br>
-<code>!voteredo @foo</code> = <code>/voteredo exclude:@foo</code> – leave Foo out of the queue</p>
+<button type="button" class="copy" title="Copy"><code>!voteredo</code></button> = <button type="button" class="copy" title="Copy"><code>/voteredo</code></button> – at least 80% of the players have to agree<br>
+<button type="button" class="copy" title="Copy"><code>!voteredo @foo</code></button> = <button type="button" class="copy" title="Copy"><code>/voteredo exclude:@foo</code></button> – leave Foo out of the queue</p>
 <p><strong>Who starts?</strong><br>
-<code>/cointoss side:heads</code></p>
+<button type="button" class="copy" title="Copy"><code>/cointoss side:heads</code></button></p>
 <p>The captains report the result.</p>
-<pre hidden>**⚔️ Playing a match**
-
-**The match started, I&#x27;m here**
-`!r` = `/ready`, or react with ☑
-
-**I can&#x27;t play after all**
-`!nr` = `/notready`, if the queue allows it
-
-**Which matches are running, and what is their number?**
-`!matches` = `/matches`
-
-**Who is in my team?**
-`!teams` = `/teams`
-
-**I have to leave, can someone take my place?**
-`!subme` = `/subme`
-
-**I&#x27;ll play instead of Foo**
-`!subfor @foo` = `/subfor player:@foo`
-
-**Most of us want to start over, let&#x27;s vote** (only if turned on for the queue)
-`!voteredo` = `/voteredo` – at least 80% of the players have to agree
-`!voteredo @foo` = `/voteredo exclude:@foo` – leave Foo out of the queue
-
-**Who starts?**
-`/cointoss side:heads`
-
-The captains report the result.</pre>
 </section>
 <section id="maps">
-<div class="bar"><h3>Maps</h3><button type="button">Copy for Discord</button></div>
+<h3>Maps</h3>
 <p><strong>Which maps can we get in pickup right now?</strong><br>
-<code>/maps queue:pickup</code></p>
+<button type="button" class="copy" title="Copy"><code>/maps queue:pickup</code></button></p>
 <p><strong>Pick a random map for us</strong><br>
-<code>/map queue:pickup</code></p>
+<button type="button" class="copy" title="Copy"><code>/map queue:pickup</code></button></p>
 <p><strong>Which map pools does the queue have, and what&#x27;s in them?</strong><br>
-<code>!pools pickup</code> = <code>/map_pools queue:pickup</code><br>
-<code>!pools pickup pickup-q4</code> = <code>/map_pools queue:pickup pool:pickup-q4</code></p>
+<button type="button" class="copy" title="Copy"><code>!pools pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/map_pools queue:pickup</code></button><br>
+<button type="button" class="copy" title="Copy"><code>!pools pickup pickup-q4</code></button> = <button type="button" class="copy" title="Copy"><code>/map_pools queue:pickup pool:pickup-q4</code></button></p>
 <p><strong>Which maps were just played and can&#x27;t come up yet?</strong><br>
-<code>!cooldown pickup</code> = <code>/map_cooldown queue:pickup</code></p>
+<button type="button" class="copy" title="Copy"><code>!cooldown pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/map_cooldown queue:pickup</code></button></p>
 <p><strong>What have we played most in the last 30 days?</strong><br>
-<code>!topmaps pickup 30d</code> = <code>/top_maps queue:pickup period:30d</code><br>
-Just <code>!topmaps</code> counts all queues since the start.</p>
+<button type="button" class="copy" title="Copy"><code>!topmaps pickup 30d</code></button> = <button type="button" class="copy" title="Copy"><code>/top_maps queue:pickup period:30d</code></button><br>
+Just <button type="button" class="copy" title="Copy"><code>!topmaps</code></button> counts all queues since the start.</p>
 <p><strong>Which maps does nobody ever vote for?</strong><br>
-<code>!mapvotes pickup</code> = <code>/map_votes queue:pickup</code><br>
+<button type="button" class="copy" title="Copy"><code>!mapvotes pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/map_votes queue:pickup</code></button><br>
 Shows how often each map was offered and picked.</p>
 <p><strong>Which maps are rotated out, and when is the next rotation?</strong><br>
-<code>!rotation pickup</code> = <code>/map_rotation queue:pickup</code></p>
+<button type="button" class="copy" title="Copy"><code>!rotation pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/map_rotation queue:pickup</code></button></p>
 <p><strong>Map rotation votes</strong><br>
 The bot posts each map with its picture. React 👍 to take it out or 👎 to keep it.</p>
 <p><strong>Which server does the queue use?</strong> (if it has a fixed one)<br>
-<code>/server queue:pickup</code></p>
-<pre hidden>**🗺️ Maps**
-
-**Which maps can we get in pickup right now?**
-`/maps queue:pickup`
-
-**Pick a random map for us**
-`/map queue:pickup`
-
-**Which map pools does the queue have, and what&#x27;s in them?**
-`!pools pickup` = `/map_pools queue:pickup`
-`!pools pickup pickup-q4` = `/map_pools queue:pickup pool:pickup-q4`
-
-**Which maps were just played and can&#x27;t come up yet?**
-`!cooldown pickup` = `/map_cooldown queue:pickup`
-
-**What have we played most in the last 30 days?**
-`!topmaps pickup 30d` = `/top_maps queue:pickup period:30d`
-Just `!topmaps` counts all queues since the start.
-
-**Which maps does nobody ever vote for?**
-`!mapvotes pickup` = `/map_votes queue:pickup`
-Shows how often each map was offered and picked.
-
-**Which maps are rotated out, and when is the next rotation?**
-`!rotation pickup` = `/map_rotation queue:pickup`
-
-**Map rotation votes**
-The bot posts each map with its picture. React 👍 to take it out or 👎 to keep it.
-
-**Which server does the queue use?** (if it has a fixed one)
-`/server queue:pickup`</pre>
+<button type="button" class="copy" title="Copy"><code>/server queue:pickup</code></button></p>
 </section>
 <section id="stats-and-ratings">
-<div class="bar"><h3>Stats and ratings</h3><button type="button">Copy for Discord</button></div>
+<h3>Stats and ratings</h3>
 <p><strong>What&#x27;s my rating, or Foo&#x27;s?</strong><br>
-<code>!rank</code> = <code>/rank</code><br>
-<code>!rank @foo</code> = <code>/rank player:@foo</code></p>
+<button type="button" class="copy" title="Copy"><code>!rank</code></button> = <button type="button" class="copy" title="Copy"><code>/rank</code></button><br>
+<button type="button" class="copy" title="Copy"><code>!rank @foo</code></button> = <button type="button" class="copy" title="Copy"><code>/rank player:@foo</code></button></p>
 <p><strong>Who&#x27;s the best?</strong><br>
-<code>!lb</code> = <code>/leaderboard</code><br>
-<code>!lb 2</code> = <code>/leaderboard page:2</code></p>
+<button type="button" class="copy" title="Copy"><code>!lb</code></button> = <button type="button" class="copy" title="Copy"><code>/leaderboard</code></button><br>
+<button type="button" class="copy" title="Copy"><code>!lb 2</code></button> = <button type="button" class="copy" title="Copy"><code>/leaderboard page:2</code></button></p>
 <p><strong>What happened in the last match?</strong><br>
-<code>!lg</code> = <code>/lastgame</code><br>
-<code>!lg pickup</code> = <code>/lastgame queue:pickup</code> – last pickup match<br>
-<code>!lg @foo</code> = <code>/lastgame player:@foo</code> – Foo&#x27;s last match<br>
-<code>!lg 12</code> = <code>/lastgame match_id:12</code> – match number 12</p>
+<button type="button" class="copy" title="Copy"><code>!lg</code></button> = <button type="button" class="copy" title="Copy"><code>/lastgame</code></button><br>
+<button type="button" class="copy" title="Copy"><code>!lg pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/lastgame queue:pickup</code></button> – last pickup match<br>
+<button type="button" class="copy" title="Copy"><code>!lg @foo</code></button> = <button type="button" class="copy" title="Copy"><code>/lastgame player:@foo</code></button> – Foo&#x27;s last match<br>
+<button type="button" class="copy" title="Copy"><code>!lg 12</code></button> = <button type="button" class="copy" title="Copy"><code>/lastgame match_id:12</code></button> – match number 12</p>
 <p><strong>Who has played most this month?</strong><br>
-<code>/top period:month</code> (or day, week, year)</p>
+<button type="button" class="copy" title="Copy"><code>/top period:month</code></button> (or day, week, year)</p>
 <p><strong>How many matches have been played, by everyone or by Foo?</strong><br>
-<code>/stats show</code><br>
-<code>/stats show player:@foo</code></p>
+<button type="button" class="copy" title="Copy"><code>/stats show</code></button><br>
+<button type="button" class="copy" title="Copy"><code>/stats show player:@foo</code></button></p>
 <p><strong>Where is the full command list?</strong><br>
-<code>/commands</code></p>
-<pre hidden>**📊 Stats and ratings**
-
-**What&#x27;s my rating, or Foo&#x27;s?**
-`!rank` = `/rank`
-`!rank @foo` = `/rank player:@foo`
-
-**Who&#x27;s the best?**
-`!lb` = `/leaderboard`
-`!lb 2` = `/leaderboard page:2`
-
-**What happened in the last match?**
-`!lg` = `/lastgame`
-`!lg pickup` = `/lastgame queue:pickup` – last pickup match
-`!lg @foo` = `/lastgame player:@foo` – Foo&#x27;s last match
-`!lg 12` = `/lastgame match_id:12` – match number 12
-
-**Who has played most this month?**
-`/top period:month` (or day, week, year)
-
-**How many matches have been played, by everyone or by Foo?**
-`/stats show`
-`/stats show player:@foo`
-
-**Where is the full command list?**
-`/commands`</pre>
+<button type="button" class="copy" title="Copy"><code>/commands</code></button></p>
 </section>
 <h2>Captains</h2>
 <section id="captains-reporting-the-result">
-<div class="bar"><h3>Reporting the result</h3><button type="button">Copy for Discord</button></div>
+<h3>Reporting the result</h3>
 <p>No picked captains? The captain is the first player in each team.</p>
 <p><strong>We lost</strong> (captain of the losing team)<br>
-<code>!rl</code> = <code>/report result:loss</code></p>
+<button type="button" class="copy" title="Copy"><code>!rl</code></button> = <button type="button" class="copy" title="Copy"><code>/report result:loss</code></button></p>
 <p><strong>It was a draw</strong> (both captains)<br>
-<code>!rd</code> = <code>/report result:draw</code></p>
+<button type="button" class="copy" title="Copy"><code>!rd</code></button> = <button type="button" class="copy" title="Copy"><code>/report result:draw</code></button></p>
 <p><strong>Let&#x27;s cancel this match, nobody goes back to the queue</strong> (both captains)<br>
-<code>!rc</code> = <code>/report result:abort</code></p>
-<p>Want to play again with the same people? Use <code>!redo</code> instead.</p>
-<pre hidden>**🏁 Captains: reporting the result**
-No picked captains? The captain is the first player in each team.
-
-**We lost** (captain of the losing team)
-`!rl` = `/report result:loss`
-
-**It was a draw** (both captains)
-`!rd` = `/report result:draw`
-
-**Let&#x27;s cancel this match, nobody goes back to the queue** (both captains)
-`!rc` = `/report result:abort`
-
-Want to play again with the same people? Use `!redo` instead.</pre>
+<button type="button" class="copy" title="Copy"><code>!rc</code></button> = <button type="button" class="copy" title="Copy"><code>/report result:abort</code></button></p>
+<p>Want to play again with the same people? Use <button type="button" class="copy" title="Copy"><code>!redo</code></button> instead.</p>
 </section>
 <section id="captains-redo-a-match">
-<div class="bar"><h3>Redo a match</h3><button type="button">Copy for Discord</button></div>
+<h3>Redo a match</h3>
 <p>Cancels the match and puts everyone back in the queue. Both captains have to agree.</p>
 <p><strong>Bad teams or maps, let&#x27;s start over</strong><br>
-<code>!redo</code> = <code>/redo</code></p>
+<button type="button" class="copy" title="Copy"><code>!redo</code></button> = <button type="button" class="copy" title="Copy"><code>/redo</code></button></p>
 <p><strong>Foo is AFK, redo without them</strong><br>
-<code>!redo @foo</code> = <code>/redo exclude:@foo</code></p>
+<button type="button" class="copy" title="Copy"><code>!redo @foo</code></button> = <button type="button" class="copy" title="Copy"><code>/redo exclude:@foo</code></button></p>
 <p><strong>More people showed up, move everyone to split</strong><br>
-<code>!redo split</code> = <code>/redo queue:split</code></p>
+<button type="button" class="copy" title="Copy"><code>!redo split</code></button> = <button type="button" class="copy" title="Copy"><code>/redo queue:split</code></button></p>
 <p><strong>Both: move to split without Foo</strong><br>
-<code>!redo split @foo</code> = <code>/redo queue:split exclude:@foo</code></p>
-<p>The other captain types the same command, just <code>!redo</code>, or reacts with 🔁.<br>
+<button type="button" class="copy" title="Copy"><code>!redo split @foo</code></button> = <button type="button" class="copy" title="Copy"><code>/redo queue:split exclude:@foo</code></button></p>
+<p>The other captain types the same command, just <button type="button" class="copy" title="Copy"><code>!redo</code></button>, or reacts with 🔁.<br>
 No picked captains? The captain is the first player in each team.</p>
-<pre hidden>**🔁 Captains: redo a match**
-Cancels the match and puts everyone back in the queue. Both captains have to agree.
-
-**Bad teams or maps, let&#x27;s start over**
-`!redo` = `/redo`
-
-**Foo is AFK, redo without them**
-`!redo @foo` = `/redo exclude:@foo`
-
-**More people showed up, move everyone to split**
-`!redo split` = `/redo queue:split`
-
-**Both: move to split without Foo**
-`!redo split @foo` = `/redo queue:split exclude:@foo`
-
-The other captain types the same command, just `!redo`, or reacts with 🔁.
-No picked captains? The captain is the first player in each team.</pre>
 </section>
 <section id="captains-picking-teams">
-<div class="bar"><h3>Picking teams</h3><button type="button">Copy for Discord</button></div>
+<h3>Picking teams</h3>
 <p>(only in queues where captains pick the players)</p>
 <p><strong>Pick Foo to my team</strong> (captain, on your turn)<br>
-<code>!p @foo</code> = <code>/pick player:@foo</code></p>
+<button type="button" class="copy" title="Copy"><code>!p @foo</code></button> = <button type="button" class="copy" title="Copy"><code>/pick player:@foo</code></button></p>
 <p><strong>I don&#x27;t want to be the captain</strong><br>
-<code>!capme</code> = <code>/capme</code> – before you have picked anyone</p>
+<button type="button" class="copy" title="Copy"><code>!capme</code></button> = <button type="button" class="copy" title="Copy"><code>/capme</code></button> – before you have picked anyone</p>
 <p><strong>I&#x27;ll be the captain of Team-One</strong><br>
-<code>!capfor Team-One</code> = <code>/capfor team:Team-One</code></p>
-<pre hidden>**👥 Captains: picking teams** (only in queues where captains pick the players)
-
-**Pick Foo to my team** (captain, on your turn)
-`!p @foo` = `/pick player:@foo`
-
-**I don&#x27;t want to be the captain**
-`!capme` = `/capme` – before you have picked anyone
-
-**I&#x27;ll be the captain of Team-One**
-`!capfor Team-One` = `/capfor team:Team-One`</pre>
+<button type="button" class="copy" title="Copy"><code>!capfor Team-One</code></button> = <button type="button" class="copy" title="Copy"><code>/capfor team:Team-One</code></button></p>
 </section>
 <h2>Moderators</h2>
 <section id="moderators-queues">
-<div class="bar"><h3>Queues</h3><button type="button">Copy for Discord</button></div>
+<h3>Queues</h3>
 <p><strong>Add players who can&#x27;t add themselves</strong><br>
-<code>!queue_add pickup @foo @bar</code><br>
-<code>/queue add_player player:@foo queue:pickup</code> – one at a time</p>
+<button type="button" class="copy" title="Copy"><code>!queue_add pickup @foo @bar</code></button><br>
+<button type="button" class="copy" title="Copy"><code>/queue add_player player:@foo queue:pickup</code></button> – one at a time</p>
 <p><strong>Remove someone who left</strong><br>
-<code>!queue_remove pickup @foo</code><br>
-<code>/queue remove_player player:@foo queues:pickup</code><br>
-<code>/queue remove_player player:@foo</code> – from all queues</p>
+<button type="button" class="copy" title="Copy"><code>!queue_remove pickup @foo</code></button><br>
+<button type="button" class="copy" title="Copy"><code>/queue remove_player player:@foo queues:pickup</code></button><br>
+<button type="button" class="copy" title="Copy"><code>/queue remove_player player:@foo</code></button> – from all queues</p>
 <p><strong>Start with the players we have</strong><br>
-<code>!queue_start pickup</code> = <code>/queue start queue:pickup</code></p>
+<button type="button" class="copy" title="Copy"><code>!queue_start pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/queue start queue:pickup</code></button></p>
 <p><strong>20 players are waiting in split, make two 5v5 matches</strong><br>
-<code>/queue split queue:split group_size:10</code><br>
-<code>/queue split queue:split group_size:10 sort_by_rating:True</code> – the 10 highest rated play each other</p>
+<button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:10</code></button><br>
+<button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:10 sort_by_rating:True</code></button> – the 10 highest rated play each other</p>
 <p><strong>Empty a queue, or all of them</strong><br>
-<code>/queue clear queue:pickup</code><br>
-<code>/queue clear</code></p>
+<button type="button" class="copy" title="Copy"><code>/queue clear queue:pickup</code></button><br>
+<button type="button" class="copy" title="Copy"><code>/queue clear</code></button></p>
 <p><strong>How is this queue set up?</strong> (sent by DM)<br>
-<code>!queue_show pickup</code> = <code>/queue show queue:pickup</code></p>
+<button type="button" class="copy" title="Copy"><code>!queue_show pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/queue show queue:pickup</code></button></p>
 <p><strong>Foo keeps missing matches, ban them from the queues for 3 days</strong><br>
-<code>/noadds add player:@foo duration:3d reason:missed 3 matches</code></p>
+<button type="button" class="copy" title="Copy"><code>/noadds add player:@foo duration:3d reason:missed 3 matches</code></button></p>
 <p><strong>Who is banned, and lift a ban</strong><br>
-<code>/noadds list</code><br>
-<code>/noadds remove player:@foo</code></p>
+<button type="button" class="copy" title="Copy"><code>/noadds list</code></button><br>
+<button type="button" class="copy" title="Copy"><code>/noadds remove player:@foo</code></button></p>
 <p><strong>Greet Foo when they join a queue, or stop it</strong><br>
-<code>/phrases add player:@foo phrase:The champ is here!</code><br>
-<code>/phrases clear player:@foo</code></p>
-<pre hidden>**🛠️ Moderators: queues**
-
-**Add players who can&#x27;t add themselves**
-`!queue_add pickup @foo @bar`
-`/queue add_player player:@foo queue:pickup` – one at a time
-
-**Remove someone who left**
-`!queue_remove pickup @foo`
-`/queue remove_player player:@foo queues:pickup`
-`/queue remove_player player:@foo` – from all queues
-
-**Start with the players we have**
-`!queue_start pickup` = `/queue start queue:pickup`
-
-**20 players are waiting in split, make two 5v5 matches**
-`/queue split queue:split group_size:10`
-`/queue split queue:split group_size:10 sort_by_rating:True` – the 10 highest rated play each other
-
-**Empty a queue, or all of them**
-`/queue clear queue:pickup`
-`/queue clear`
-
-**How is this queue set up?** (sent by DM)
-`!queue_show pickup` = `/queue show queue:pickup`
-
-**Foo keeps missing matches, ban them from the queues for 3 days**
-`/noadds add player:@foo duration:3d reason:missed 3 matches`
-
-**Who is banned, and lift a ban**
-`/noadds list`
-`/noadds remove player:@foo`
-
-**Greet Foo when they join a queue, or stop it**
-`/phrases add player:@foo phrase:The champ is here!`
-`/phrases clear player:@foo`</pre>
+<button type="button" class="copy" title="Copy"><code>/phrases add player:@foo phrase:The champ is here!</code></button><br>
+<button type="button" class="copy" title="Copy"><code>/phrases clear player:@foo</code></button></p>
 </section>
 <section id="moderators-matches">
-<div class="bar"><h3>Matches</h3><button type="button">Copy for Discord</button></div>
-<p>The number of a running match is in <code>!matches</code>. For a finished one, look at its results message: <code>Pickup(12) results</code> is match 12.</p>
+<h3>Matches</h3>
+<p>The number of a running match is in <button type="button" class="copy" title="Copy"><code>!matches</code></button>. For a finished one, look at its results message: <code>Pickup(12) results</code> is match 12.</p>
 <p><strong>The captains forgot to report, Team-One won</strong><br>
-<code>/match report match_id:12 winner_team:Team-One</code></p>
+<button type="button" class="copy" title="Copy"><code>/match report match_id:12 winner_team:Team-One</code></button></p>
 <p><strong>It was a draw</strong><br>
-<code>/match report match_id:12 draw:True</code></p>
+<button type="button" class="copy" title="Copy"><code>/match report match_id:12 draw:True</code></button></p>
 <p><strong>Cancel a running match</strong><br>
-<code>!cancel_match 12</code> = <code>/match report match_id:12 abort:True</code></p>
+<button type="button" class="copy" title="Copy"><code>!cancel_match 12</code></button> = <button type="button" class="copy" title="Copy"><code>/match report match_id:12 abort:True</code></button></p>
 <p><strong>Redo a match right away, without the captains</strong><br>
-<code>!forceredo</code> = <code>/match redo</code><br>
-<code>!forceredo 12 split @foo</code> = <code>/match redo match_id:12 queue:split exclude:@foo</code></p>
+<button type="button" class="copy" title="Copy"><code>!forceredo</code></button> = <button type="button" class="copy" title="Copy"><code>/match redo</code></button><br>
+<button type="button" class="copy" title="Copy"><code>!forceredo 12 split @foo</code></button> = <button type="button" class="copy" title="Copy"><code>/match redo match_id:12 queue:split exclude:@foo</code></button></p>
 <p><strong>Foo is gone, put Bar in their place</strong><br>
-<code>/match sub_player player1:@foo player2:@bar</code></p>
+<button type="button" class="copy" title="Copy"><code>/match sub_player player1:@foo player2:@bar</code></button></p>
 <p><strong>Move Foo to the other team</strong><br>
-<code>/match put match_id:12 player:@foo team:Team-Two</code></p>
+<button type="button" class="copy" title="Copy"><code>/match put match_id:12 player:@foo team:Team-Two</code></button></p>
 <p><strong>The match was played without the bot, add the result</strong> (winners first)<br>
-<code>!match_create pickup winners: @foo @bar losers: @baz @qux</code><br>
-<code>/match create queue:pickup winners:@foo @bar losers:@baz @qux</code></p>
+<button type="button" class="copy" title="Copy"><code>!match_create pickup winners: @foo @bar losers: @baz @qux</code></button><br>
+<button type="button" class="copy" title="Copy"><code>/match create queue:pickup winners:@foo @bar losers:@baz @qux</code></button></p>
 <p><strong>Wrong result reported, undo the match and its rating changes</strong><br>
-<code>!undo_match 12</code> = <code>/stats undo_match match_id:12</code></p>
-<pre hidden>**🛠️ Moderators: matches**
-The number of a running match is in `!matches`. For a finished one, look at its results message: `Pickup(12) results` is match 12.
-
-**The captains forgot to report, Team-One won**
-`/match report match_id:12 winner_team:Team-One`
-
-**It was a draw**
-`/match report match_id:12 draw:True`
-
-**Cancel a running match**
-`!cancel_match 12` = `/match report match_id:12 abort:True`
-
-**Redo a match right away, without the captains**
-`!forceredo` = `/match redo`
-`!forceredo 12 split @foo` = `/match redo match_id:12 queue:split exclude:@foo`
-
-**Foo is gone, put Bar in their place**
-`/match sub_player player1:@foo player2:@bar`
-
-**Move Foo to the other team**
-`/match put match_id:12 player:@foo team:Team-Two`
-
-**The match was played without the bot, add the result** (winners first)
-`!match_create pickup winners: @foo @bar losers: @baz @qux`
-`/match create queue:pickup winners:@foo @bar losers:@baz @qux`
-
-**Wrong result reported, undo the match and its rating changes**
-`!undo_match 12` = `/stats undo_match match_id:12`</pre>
+<button type="button" class="copy" title="Copy"><code>!undo_match 12</code></button> = <button type="button" class="copy" title="Copy"><code>/stats undo_match match_id:12</code></button></p>
 </section>
 <section id="moderators-maps">
-<div class="bar"><h3>Maps</h3><button type="button">Copy for Discord</button></div>
+<h3>Maps</h3>
 <p><strong>Switch pickup to another map pool</strong><br>
-<code>!pool pickup pickup-q4</code> = <code>/map_pool queue:pickup pool:pickup-q4</code></p>
+<button type="button" class="copy" title="Copy"><code>!pool pickup pickup-q4</code></button> = <button type="button" class="copy" title="Copy"><code>/map_pool queue:pickup pool:pickup-q4</code></button></p>
 <p><strong>Add maps to a pool, or create a new pool with them</strong><br>
-<code>!pooladd pickup pickup-q4 rok, city</code> = <code>/map_pool_add queue:pickup pool:pickup-q4 maps:rok, city</code></p>
+<button type="button" class="copy" title="Copy"><code>!pooladd pickup pickup-q4 rok, city</code></button> = <button type="button" class="copy" title="Copy"><code>/map_pool_add queue:pickup pool:pickup-q4 maps:rok, city</code></button></p>
 <p><strong>Remove a map from a pool</strong><br>
-<code>!pooldel pickup pickup-q4 rok</code> = <code>/map_pool_del queue:pickup pool:pickup-q4 maps:rok</code></p>
+<button type="button" class="copy" title="Copy"><code>!pooldel pickup pickup-q4 rok</code></button> = <button type="button" class="copy" title="Copy"><code>/map_pool_del queue:pickup pool:pickup-q4 maps:rok</code></button></p>
 <p><strong>Use the pickup maps in tryhard too</strong><br>
-<code>!poolcopy pickup pickup-q4 tryhard</code> = <code>/map_pool_copy queue:pickup pool:pickup-q4 target:tryhard</code></p>
+<button type="button" class="copy" title="Copy"><code>!poolcopy pickup pickup-q4 tryhard</code></button> = <button type="button" class="copy" title="Copy"><code>/map_pool_copy queue:pickup pool:pickup-q4 target:tryhard</code></button></p>
 <p><strong>Delete a pool we don&#x27;t use any more</strong><br>
-<code>!pooldestroy pickup oldpool</code> = <code>/map_pool_destroy queue:pickup pool:oldpool</code></p>
+<button type="button" class="copy" title="Copy"><code>!pooldestroy pickup oldpool</code></button> = <button type="button" class="copy" title="Copy"><code>/map_pool_destroy queue:pickup pool:oldpool</code></button></p>
 <p><strong>We played rok outside the bot, don&#x27;t offer it again yet</strong><br>
-<code>!cooldown_add pickup rok</code> = <code>/map_cooldown_add queue:pickup maps:rok</code></p>
+<button type="button" class="copy" title="Copy"><code>!cooldown_add pickup rok</code></button> = <button type="button" class="copy" title="Copy"><code>/map_cooldown_add queue:pickup maps:rok</code></button></p>
 <p><strong>Allow rok again, or clear all cooldowns</strong><br>
-<code>!cooldown_clear pickup rok</code> = <code>/map_cooldown_clear queue:pickup maps:rok</code><br>
-<code>!cooldown_clear pickup</code> = <code>/map_cooldown_clear queue:pickup</code></p>
-<pre hidden>**🛠️ Moderators: maps**
-
-**Switch pickup to another map pool**
-`!pool pickup pickup-q4` = `/map_pool queue:pickup pool:pickup-q4`
-
-**Add maps to a pool, or create a new pool with them**
-`!pooladd pickup pickup-q4 rok, city` = `/map_pool_add queue:pickup pool:pickup-q4 maps:rok, city`
-
-**Remove a map from a pool**
-`!pooldel pickup pickup-q4 rok` = `/map_pool_del queue:pickup pool:pickup-q4 maps:rok`
-
-**Use the pickup maps in tryhard too**
-`!poolcopy pickup pickup-q4 tryhard` = `/map_pool_copy queue:pickup pool:pickup-q4 target:tryhard`
-
-**Delete a pool we don&#x27;t use any more**
-`!pooldestroy pickup oldpool` = `/map_pool_destroy queue:pickup pool:oldpool`
-
-**We played rok outside the bot, don&#x27;t offer it again yet**
-`!cooldown_add pickup rok` = `/map_cooldown_add queue:pickup maps:rok`
-
-**Allow rok again, or clear all cooldowns**
-`!cooldown_clear pickup rok` = `/map_cooldown_clear queue:pickup maps:rok`
-`!cooldown_clear pickup` = `/map_cooldown_clear queue:pickup`</pre>
+<button type="button" class="copy" title="Copy"><code>!cooldown_clear pickup rok</code></button> = <button type="button" class="copy" title="Copy"><code>/map_cooldown_clear queue:pickup maps:rok</code></button><br>
+<button type="button" class="copy" title="Copy"><code>!cooldown_clear pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/map_cooldown_clear queue:pickup</code></button></p>
 </section>
 <section id="moderators-map-rotation">
-<div class="bar"><h3>Map rotation</h3><button type="button">Copy for Discord</button></div>
+<h3>Map rotation</h3>
 <p>Maps that are voted out wait in the pool <code>pickup-q4-rotated</code>, and maps that were out the longest come back.</p>
 <p><strong>Let players vote out the 5 least popular maps</strong><br>
-<code>!rotatevote pickup least 5</code> = <code>/map_rotation_vote queue:pickup kind:least popular number:5</code></p>
+<button type="button" class="copy" title="Copy"><code>!rotatevote pickup least 5</code></button> = <button type="button" class="copy" title="Copy"><code>/map_rotation_vote queue:pickup kind:least popular number:5</code></button></p>
 <p><strong>Let players vote out the 3 most played maps</strong><br>
-<code>!rotatevote pickup most 3</code> = <code>/map_rotation_vote queue:pickup kind:most played number:3</code></p>
+<button type="button" class="copy" title="Copy"><code>!rotatevote pickup most 3</code></button> = <button type="button" class="copy" title="Copy"><code>/map_rotation_vote queue:pickup kind:most played number:3</code></button></p>
 <p><strong>Everyone has voted, end it now and count the votes</strong><br>
-<code>!rotateend pickup</code> = <code>/map_rotation_end queue:pickup</code></p>
+<button type="button" class="copy" title="Copy"><code>!rotateend pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/map_rotation_end queue:pickup</code></button></p>
 <p><strong>Started by mistake, cancel it</strong><br>
-<code>!rotatecancel pickup</code> = <code>/map_rotation_cancel queue:pickup</code></p>
+<button type="button" class="copy" title="Copy"><code>!rotatecancel pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/map_rotation_cancel queue:pickup</code></button></p>
 <p><strong>End or cancel only one of two running votes</strong><br>
-<code>!rotateend pickup least</code> = <code>/map_rotation_end queue:pickup kind:least popular</code><br>
-<code>!rotatecancel pickup most</code> = <code>/map_rotation_cancel queue:pickup kind:most played</code></p>
+<button type="button" class="copy" title="Copy"><code>!rotateend pickup least</code></button> = <button type="button" class="copy" title="Copy"><code>/map_rotation_end queue:pickup kind:least popular</code></button><br>
+<button type="button" class="copy" title="Copy"><code>!rotatecancel pickup most</code></button> = <button type="button" class="copy" title="Copy"><code>/map_rotation_cancel queue:pickup kind:most played</code></button></p>
 <p><strong>Do it automatically every week</strong> (admins)<br>
-<code>/queue set queue:pickup variable:rotation_interval value:7d</code></p>
-<pre hidden>**🛠️ Moderators: map rotation**
-Maps that are voted out wait in the pool `pickup-q4-rotated`, and maps that were out the longest come back.
-
-**Let players vote out the 5 least popular maps**
-`!rotatevote pickup least 5` = `/map_rotation_vote queue:pickup kind:least popular number:5`
-
-**Let players vote out the 3 most played maps**
-`!rotatevote pickup most 3` = `/map_rotation_vote queue:pickup kind:most played number:3`
-
-**Everyone has voted, end it now and count the votes**
-`!rotateend pickup` = `/map_rotation_end queue:pickup`
-
-**Started by mistake, cancel it**
-`!rotatecancel pickup` = `/map_rotation_cancel queue:pickup`
-
-**End or cancel only one of two running votes**
-`!rotateend pickup least` = `/map_rotation_end queue:pickup kind:least popular`
-`!rotatecancel pickup most` = `/map_rotation_cancel queue:pickup kind:most played`
-
-**Do it automatically every week** (admins)
-`/queue set queue:pickup variable:rotation_interval value:7d`</pre>
+<button type="button" class="copy" title="Copy"><code>/queue set queue:pickup variable:rotation_interval value:7d</code></button></p>
 </section>
 <section id="moderators-ratings">
-<div class="bar"><h3>Ratings</h3><button type="button">Copy for Discord</button></div>
+<h3>Ratings</h3>
 <p><strong>Foo is new here but very good, start them higher</strong><br>
-<code>/rating seed player:@foo rating:1400</code></p>
+<button type="button" class="copy" title="Copy"><code>/rating seed player:@foo rating:1400</code></button></p>
 <p><strong>Take 50 points from Foo for leaving a match</strong><br>
-<code>/rating penality player:@foo points:50 reason:left the match</code></p>
+<button type="button" class="copy" title="Copy"><code>/rating penality player:@foo points:50 reason:left the match</code></button></p>
 <p><strong>Hide Foo from the leaderboard, or show them again</strong><br>
-<code>!rating_hide_player @foo</code> = <code>/rating hide_player player:@foo</code><br>
-<code>!rating_unhide_player @foo</code> = <code>/rating unhide_player player:@foo</code></p>
+<button type="button" class="copy" title="Copy"><code>!rating_hide_player @foo</code></button> = <button type="button" class="copy" title="Copy"><code>/rating hide_player player:@foo</code></button><br>
+<button type="button" class="copy" title="Copy"><code>!rating_unhide_player @foo</code></button> = <button type="button" class="copy" title="Copy"><code>/rating unhide_player player:@foo</code></button></p>
 <p><strong>Let Foo start over</strong> ⚠️ deletes their rating and stats<br>
-<code>!stats_reset_player @foo</code> = <code>/stats reset_player player:@foo</code></p>
-<pre hidden>**🛠️ Moderators: ratings**
-
-**Foo is new here but very good, start them higher**
-`/rating seed player:@foo rating:1400`
-
-**Take 50 points from Foo for leaving a match**
-`/rating penality player:@foo points:50 reason:left the match`
-
-**Hide Foo from the leaderboard, or show them again**
-`!rating_hide_player @foo` = `/rating hide_player player:@foo`
-`!rating_unhide_player @foo` = `/rating unhide_player player:@foo`
-
-**Let Foo start over** ⚠️ deletes their rating and stats
-`!stats_reset_player @foo` = `/stats reset_player player:@foo`</pre>
+<button type="button" class="copy" title="Copy"><code>!stats_reset_player @foo</code></button> = <button type="button" class="copy" title="Copy"><code>/stats reset_player player:@foo</code></button></p>
 </section>
 <h2>Admins</h2>
 <section id="admins-setting-up-queues">
-<div class="bar"><h3>Setting up queues</h3><button type="button">Copy for Discord</button></div>
+<h3>Setting up queues</h3>
 <p><strong>Create a queue for 5v5</strong><br>
-<code>/queue create_pickup name:pickup size:10</code></p>
+<button type="button" class="copy" title="Copy"><code>/queue create_pickup name:pickup size:10</code></button></p>
 <p><strong>Make a new queue with the same settings</strong><br>
-<code>!queue_clone pickup pickup2</code> = <code>/queue clone queue:pickup name:pickup2</code></p>
+<button type="button" class="copy" title="Copy"><code>!queue_clone pickup pickup2</code></button> = <button type="button" class="copy" title="Copy"><code>/queue clone queue:pickup name:pickup2</code></button></p>
 <p><strong>Change a queue setting</strong><br>
-<code>/queue set queue:pickup variable:map_cooldown value:4</code><br>
-<code>/queue set queue:pickup variable:vote_redo value:on</code></p>
+<button type="button" class="copy" title="Copy"><code>/queue set queue:pickup variable:map_cooldown value:4</code></button><br>
+<button type="button" class="copy" title="Copy"><code>/queue set queue:pickup variable:vote_redo value:on</code></button></p>
 <p><strong>Change a channel setting</strong><br>
-<code>/channel set variable:lb_min_matches value:5</code><br>
-<code>/channel set variable:lb_last_match_limit value:30d</code> – hide players who haven&#x27;t played for 30 days</p>
+<button type="button" class="copy" title="Copy"><code>/channel set variable:lb_min_matches value:5</code></button><br>
+<button type="button" class="copy" title="Copy"><code>/channel set variable:lb_last_match_limit value:30d</code></button> – hide players who haven&#x27;t played for 30 days</p>
 <p><strong>See the channel settings</strong><br>
-<code>/channel show</code></p>
+<button type="button" class="copy" title="Copy"><code>/channel show</code></button></p>
 <p><strong>Change several settings at once</strong><br>
-<code>!set_channel_cfg {&quot;lb_min_matches&quot;: &quot;5&quot;, &quot;expire_time&quot;: &quot;1h&quot;}</code><br>
-<code>!set_queue_cfg pickup {&quot;map_cooldown&quot;: &quot;4&quot;, &quot;vote_maps&quot;: &quot;8&quot;}</code></p>
+<button type="button" class="copy" title="Copy"><code>!set_channel_cfg {&quot;lb_min_matches&quot;: &quot;5&quot;, &quot;expire_time&quot;: &quot;1h&quot;}</code></button><br>
+<button type="button" class="copy" title="Copy"><code>!set_queue_cfg pickup {&quot;map_cooldown&quot;: &quot;4&quot;, &quot;vote_maps&quot;: &quot;8&quot;}</code></button></p>
 <p><strong>Delete a queue</strong> ⚠️<br>
-<code>/queue delete queue:pickup2</code></p>
-<pre hidden>**👑 Admins: queues and settings**
-
-**Create a queue for 5v5**
-`/queue create_pickup name:pickup size:10`
-
-**Make a new queue with the same settings**
-`!queue_clone pickup pickup2` = `/queue clone queue:pickup name:pickup2`
-
-**Change a queue setting**
-`/queue set queue:pickup variable:map_cooldown value:4`
-`/queue set queue:pickup variable:vote_redo value:on`
-
-**Change a channel setting**
-`/channel set variable:lb_min_matches value:5`
-`/channel set variable:lb_last_match_limit value:30d` – hide players who haven&#x27;t played for 30 days
-
-**See the channel settings**
-`/channel show`
-
-**Change several settings at once**
-`!set_channel_cfg {&quot;lb_min_matches&quot;: &quot;5&quot;, &quot;expire_time&quot;: &quot;1h&quot;}`
-`!set_queue_cfg pickup {&quot;map_cooldown&quot;: &quot;4&quot;, &quot;vote_maps&quot;: &quot;8&quot;}`
-
-**Delete a queue** ⚠️
-`/queue delete queue:pickup2`</pre>
+<button type="button" class="copy" title="Copy"><code>/queue delete queue:pickup2</code></button></p>
 </section>
 <section id="admins-channel-and-season">
-<div class="bar"><h3>Channel and season</h3><button type="button">Copy for Discord</button></div>
+<h3>Channel and season</h3>
 <p>⚠️ There is no confirmation and no undo for these.</p>
 <p><strong>Turn the bot on in this channel</strong> (server administrators)<br>
-<code>/channel enable</code></p>
+<button type="button" class="copy" title="Copy"><code>/channel enable</code></button></p>
 <p><strong>Turn it off, but keep the settings and stats</strong> (server administrators)<br>
-<code>/channel disable</code> – it turns on again when the bot restarts</p>
+<button type="button" class="copy" title="Copy"><code>/channel disable</code></button> – it turns on again when the bot restarts</p>
 <p><strong>Turn it off and delete the queues and settings</strong> (server administrators)<br>
-<code>/channel delete</code></p>
+<button type="button" class="copy" title="Copy"><code>/channel delete</code></button></p>
 <p><strong>Foo has a new Discord account, move their stats to it</strong><br>
-<code>!stats_replace_player @foo @foo2</code> = <code>/stats stats_replace_player player1:@foo player2:@foo2</code></p>
+<button type="button" class="copy" title="Copy"><code>!stats_replace_player @foo @foo2</code></button> = <button type="button" class="copy" title="Copy"><code>/stats stats_replace_player player1:@foo player2:@foo2</code></button></p>
 <p><strong>Lower everyone&#x27;s rating to the start of their rank</strong><br>
-<code>/rating snap</code></p>
+<button type="button" class="copy" title="Copy"><code>/rating snap</code></button></p>
 <p><strong>New season: reset all ratings</strong><br>
-<code>/rating reset</code></p>
+<button type="button" class="copy" title="Copy"><code>/rating reset</code></button></p>
 <p><strong>Delete all ratings, matches and stats, keep the settings</strong><br>
-<code>/stats reset</code></p>
-<pre hidden>**👑 Admins: channel and season**
-⚠️ There is no confirmation and no undo for these.
-
-**Turn the bot on in this channel** (server administrators)
-`/channel enable`
-
-**Turn it off, but keep the settings and stats** (server administrators)
-`/channel disable` – it turns on again when the bot restarts
-
-**Turn it off and delete the queues and settings** (server administrators)
-`/channel delete`
-
-**Foo has a new Discord account, move their stats to it**
-`!stats_replace_player @foo @foo2` = `/stats stats_replace_player player1:@foo player2:@foo2`
-
-**Lower everyone&#x27;s rating to the start of their rank**
-`/rating snap`
-
-**New season: reset all ratings**
-`/rating reset`
-
-**Delete all ratings, matches and stats, keep the settings**
-`/stats reset`</pre>
+<button type="button" class="copy" title="Copy"><code>/stats reset</code></button></p>
 </section>
 <h2>Cheat sheet</h2>
 <section id="cheat-sheet-replace-a-player-in-a-match">
-<div class="bar"><h3>Replace a player in a match</h3><button type="button">Copy for Discord</button></div>
+<h3>Replace a player in a match</h3>
 <p>The new player takes the same place in the team and can&#x27;t be in another match. During the check-in the new player has to check in too.</p>
 <p><strong>The players do it themselves</strong><br>
-1. The one who leaves types <code>!subme</code><br>
-2. The one who comes in types <code>!subfor @foo</code> (Foo is the one leaving)</p>
+1. The one who leaves types <button type="button" class="copy" title="Copy"><code>!subme</code></button><br>
+2. The one who comes in types <button type="button" class="copy" title="Copy"><code>!subfor @foo</code></button> (Foo is the one leaving)</p>
 <p><strong>A moderator does it</strong><br>
-<code>/match sub_player player1:@foo player2:@bar</code><br>
+<button type="button" class="copy" title="Copy"><code>/match sub_player player1:@foo player2:@bar</code></button><br>
 Foo goes out, Bar comes in. Foo doesn&#x27;t have to do anything.</p>
 <p><strong>Changed your mind?</strong><br>
-Type <code>!subme</code> again to stop looking for a substitute.</p>
-<pre hidden>**📋 Replace a player in a match**
-The new player takes the same place in the team and can&#x27;t be in another match. During the check-in the new player has to check in too.
-
-**The players do it themselves**
-1. The one who leaves types `!subme`
-2. The one who comes in types `!subfor @foo` (Foo is the one leaving)
-
-**A moderator does it**
-`/match sub_player player1:@foo player2:@bar`
-Foo goes out, Bar comes in. Foo doesn&#x27;t have to do anything.
-
-**Changed your mind?**
-Type `!subme` again to stop looking for a substitute.</pre>
+Type <button type="button" class="copy" title="Copy"><code>!subme</code></button> again to stop looking for a substitute.</p>
 </section>
 <section id="cheat-sheet-undo-a-match">
-<div class="bar"><h3>Undo a match</h3><button type="button">Copy for Discord</button></div>
+<h3>Undo a match</h3>
 <p>(moderators)</p>
 <p><strong>1. Find the match number</strong><br>
 • In the results message: <code>Pickup(12) results</code> is match 12<br>
-• Or type <code>!rank @foo</code> with someone who played: the number is in brackets after each of their latest rating changes</p>
+• Or type <button type="button" class="copy" title="Copy"><code>!rank @foo</code></button> with someone who played: the number is in brackets after each of their latest rating changes</p>
 <p><strong>2. Undo it</strong><br>
-<code>!undo_match 12</code> = <code>/stats undo_match match_id:12</code><br>
+<button type="button" class="copy" title="Copy"><code>!undo_match 12</code></button> = <button type="button" class="copy" title="Copy"><code>/stats undo_match match_id:12</code></button><br>
 Removes the match and gives back the rating changes. There is no confirmation, so check the number first.</p>
 <p><strong>3. Allow the maps again</strong> (if they should be playable right away)<br>
-<code>!cooldown_clear pickup rok, city</code></p>
+<button type="button" class="copy" title="Copy"><code>!cooldown_clear pickup rok, city</code></button></p>
 <p>Undo a wrong match before the next one is played, later rating changes are not recalculated.</p>
 <p><strong>Is the match still running?</strong> Then cancel it instead:<br>
-<code>!matches</code> shows the number, <code>!cancel_match 12</code> cancels it</p>
-<pre hidden>**📋 Undo a finished match** (moderators)
-
-**1. Find the match number**
-• In the results message: `Pickup(12) results` is match 12
-• Or type `!rank @foo` with someone who played: the number is in brackets after each of their latest rating changes
-
-**2. Undo it**
-`!undo_match 12` = `/stats undo_match match_id:12`
-Removes the match and gives back the rating changes. There is no confirmation, so check the number first.
-
-**3. Allow the maps again** (if they should be playable right away)
-`!cooldown_clear pickup rok, city`
-
-Undo a wrong match before the next one is played, later rating changes are not recalculated.
-
-**Is the match still running?** Then cancel it instead:
-`!matches` shows the number, `!cancel_match 12` cancels it</pre>
+<button type="button" class="copy" title="Copy"><code>!matches</code></button> shows the number, <button type="button" class="copy" title="Copy"><code>!cancel_match 12</code></button> cancels it</p>
 </section>
 <section id="cheat-sheet-recreate-a-match">
-<div class="bar"><h3>Recreate a match</h3><button type="button">Copy for Discord</button></div>
+<h3>Recreate a match</h3>
 <p>(moderators)</p>
 <p><strong>The match is still running: play it again</strong><br>
-<code>!forceredo 12</code> – everyone goes back to the queue (<code>!matches</code> shows the number)<br>
-<code>!queue_start pickup</code> – start again, if it doesn&#x27;t start by itself</p>
+<button type="button" class="copy" title="Copy"><code>!forceredo 12</code></button> – everyone goes back to the queue (<button type="button" class="copy" title="Copy"><code>!matches</code></button> shows the number)<br>
+<button type="button" class="copy" title="Copy"><code>!queue_start pickup</code></button> – start again, if it doesn&#x27;t start by itself</p>
 <p><strong>The match is over or canceled: play it again</strong><br>
-1. <code>!queue_add pickup @foo @bar @baz @qux</code> – add all the players<br>
-2. <code>!queue_start pickup</code> – start, if it doesn&#x27;t start by itself<br>
+1. <button type="button" class="copy" title="Copy"><code>!queue_add pickup @foo @bar @baz @qux</code></button> – add all the players<br>
+2. <button type="button" class="copy" title="Copy"><code>!queue_start pickup</code></button> – start, if it doesn&#x27;t start by itself<br>
 The bot makes new teams and a new map vote.</p>
 <p><strong>It was already played, only the result is missing or wrong</strong><br>
 1. Wrong result? Undo the match first, see &quot;Undo a finished match&quot;<br>
 2. Add the right result, winners first:<br>
-<code>!match_create pickup winners: @foo @bar losers: @baz @qux</code><br>
-For a draw: <code>!match_create pickup draw winners: @foo @bar losers: @baz @qux</code><br>
+<button type="button" class="copy" title="Copy"><code>!match_create pickup winners: @foo @bar losers: @baz @qux</code></button><br>
+For a draw: <button type="button" class="copy" title="Copy"><code>!match_create pickup draw winners: @foo @bar losers: @baz @qux</code></button><br>
 Ratings change as after a normal match.</p>
 <div id="recreate">
 <h4>Make the commands for me</h4>
@@ -833,33 +439,18 @@ Ratings change as after a normal match.</p>
 <ol data-id="out"></ol>
 </form>
 </div>
-<pre hidden>**📋 Recreate a match with the same players** (moderators)
-
-**The match is still running: play it again**
-`!forceredo 12` – everyone goes back to the queue (`!matches` shows the number)
-`!queue_start pickup` – start again, if it doesn&#x27;t start by itself
-
-**The match is over or canceled: play it again**
-1. `!queue_add pickup @foo @bar @baz @qux` – add all the players
-2. `!queue_start pickup` – start, if it doesn&#x27;t start by itself
-The bot makes new teams and a new map vote.
-
-**It was already played, only the result is missing or wrong**
-1. Wrong result? Undo the match first, see &quot;Undo a finished match&quot;
-2. Add the right result, winners first:
-`!match_create pickup winners: @foo @bar losers: @baz @qux`
-For a draw: `!match_create pickup draw winners: @foo @bar losers: @baz @qux`
-Ratings change as after a normal match.</pre>
 </section>
 </main>
 </div>
 <script>
-document.querySelectorAll(".bar button").forEach(function (button) {
+// click a command to copy it
+document.querySelectorAll(".copy").forEach(function (button) {
+  function show(state) {
+    button.classList.add(state);
+    setTimeout(function () { button.classList.remove(state); }, 1500);
+  }
   button.addEventListener("click", function () {
-    var text = button.closest("section").querySelector("pre").textContent;
-    navigator.clipboard.writeText(text).then(function () { button.textContent = "Copied"; },
-      function () { button.textContent = "Copy failed"; });
-    setTimeout(function () { button.textContent = "Copy for Discord"; }, 2000);
+    navigator.clipboard.writeText(button.textContent).then(function () { show("done"); }, function () { show("failed"); });
   });
 });
 
