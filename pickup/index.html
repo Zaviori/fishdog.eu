@@ -516,9 +516,10 @@ No picked captains? The captain is the first player in each team.</pre>
 <p><strong>Move Foo to the other team</strong><br>
 <code>/match put match_id:12 player:@foo team:Team-Two</code></p>
 <p><strong>The match was played without the bot, add the result</strong> (winners first)<br>
+<code>!match_create pickup winners: @foo @bar losers: @baz @qux</code><br>
 <code>/match create queue:pickup winners:@foo @bar losers:@baz @qux</code></p>
 <p><strong>Wrong result reported, undo the match and its rating changes</strong><br>
-<code>/stats undo_match match_id:12</code></p>
+<code>!undo_match 12</code> = <code>/stats undo_match match_id:12</code></p>
 <pre hidden>**🛠️ Moderators: matches**
 The number of a running match is in `!matches`. For a finished one, look at its results message: `Pickup(12) results` is match 12.
 
@@ -542,10 +543,11 @@ The number of a running match is in `!matches`. For a finished one, look at its 
 `/match put match_id:12 player:@foo team:Team-Two`
 
 **The match was played without the bot, add the result** (winners first)
+`!match_create pickup winners: @foo @bar losers: @baz @qux`
 `/match create queue:pickup winners:@foo @bar losers:@baz @qux`
 
 **Wrong result reported, undo the match and its rating changes**
-`/stats undo_match match_id:12`</pre>
+`!undo_match 12` = `/stats undo_match match_id:12`</pre>
 </section>
 <section id="moderators-maps">
 <div class="bar"><h3>Maps</h3><button type="button">Copy for Discord</button></div>
@@ -742,7 +744,7 @@ Maps that are voted out wait in the pool `pickup-q4-rotated`, and maps that were
 <h2>Cheat sheet</h2>
 <section id="cheat-sheet-replace-a-player-in-a-match">
 <div class="bar"><h3>Replace a player in a match</h3><button type="button">Copy for Discord</button></div>
-<p>Do this after everyone has checked in. The new player takes the same place in the team and can&#x27;t be in another match.</p>
+<p>The new player takes the same place in the team and can&#x27;t be in another match. During the check-in the new player has to check in too.</p>
 <p><strong>The players do it themselves</strong><br>
 1. The one who leaves types <code>!subme</code><br>
 2. The one who comes in types <code>!subfor @foo</code> (Foo is the one leaving)</p>
@@ -752,7 +754,7 @@ Foo goes out, Bar comes in. Foo doesn&#x27;t have to do anything.</p>
 <p><strong>Changed your mind?</strong><br>
 Type <code>!subme</code> again to stop looking for a substitute.</p>
 <pre hidden>**📋 Replace a player in a match**
-Do this after everyone has checked in. The new player takes the same place in the team and can&#x27;t be in another match.
+The new player takes the same place in the team and can&#x27;t be in another match. During the check-in the new player has to check in too.
 
 **The players do it themselves**
 1. The one who leaves types `!subme`
@@ -772,7 +774,7 @@ Type `!subme` again to stop looking for a substitute.</pre>
 • In the results message: <code>Pickup(12) results</code> is match 12<br>
 • Or type <code>!rank @foo</code> with someone who played: the number is in brackets after each of their latest rating changes</p>
 <p><strong>2. Undo it</strong><br>
-<code>/stats undo_match match_id:12</code><br>
+<code>!undo_match 12</code> = <code>/stats undo_match match_id:12</code><br>
 Removes the match and gives back the rating changes. There is no confirmation, so check the number first.</p>
 <p><strong>3. Allow the maps again</strong> (if they should be playable right away)<br>
 <code>!cooldown_clear pickup rok, city</code></p>
@@ -786,7 +788,7 @@ Removes the match and gives back the rating changes. There is no confirmation, s
 • Or type `!rank @foo` with someone who played: the number is in brackets after each of their latest rating changes
 
 **2. Undo it**
-`/stats undo_match match_id:12`
+`!undo_match 12` = `/stats undo_match match_id:12`
 Removes the match and gives back the rating changes. There is no confirmation, so check the number first.
 
 **3. Allow the maps again** (if they should be playable right away)
@@ -810,8 +812,8 @@ The bot makes new teams and a new map vote.</p>
 <p><strong>It was already played, only the result is missing or wrong</strong><br>
 1. Wrong result? Undo the match first, see &quot;Undo a finished match&quot;<br>
 2. Add the right result, winners first:<br>
-<code>/match create queue:pickup winners:@foo @bar losers:@baz @qux</code><br>
-For a draw, add <code>draw:True</code><br>
+<code>!match_create pickup winners: @foo @bar losers: @baz @qux</code><br>
+For a draw: <code>!match_create pickup draw winners: @foo @bar losers: @baz @qux</code><br>
 Ratings change as after a normal match.</p>
 <div id="recreate">
 <h4>Make the commands for me</h4>
@@ -845,8 +847,8 @@ The bot makes new teams and a new map vote.
 **It was already played, only the result is missing or wrong**
 1. Wrong result? Undo the match first, see &quot;Undo a finished match&quot;
 2. Add the right result, winners first:
-`/match create queue:pickup winners:@foo @bar losers:@baz @qux`
-For a draw, add `draw:True`
+`!match_create pickup winners: @foo @bar losers: @baz @qux`
+For a draw: `!match_create pickup draw winners: @foo @bar losers: @baz @qux`
 Ratings change as after a normal match.</pre>
 </section>
 </main>

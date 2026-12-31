@@ -12,6 +12,9 @@
     return id ? "<@" + id[1] + ">" : s;
   }
 
+  // the bot reads names with spaces only in quotes
+  function quote(p) { return /\s/.test(p) ? '"' + p.replace(/"/g, "") + '"' : p; }
+
   function parse(text) {
     var out = { queue: "", id: "", teams: [], names: [] }, skip = false, done = false;
     text.split(/\r?\n/).forEach(function (raw) {
@@ -47,14 +50,14 @@
   function commands(o) {
     var steps = [], id = o.id || "NUMBER", all = o.teams[0].concat(o.teams[1]);
     if (o.original === "running") steps.push(["Cancel the original match", "!cancel_match " + id]);
-    if (o.original === "reported") steps.push(["Undo the original match", "/stats undo_match match_id:" + id]);
+    if (o.original === "reported") steps.push(["Undo the original match", "!undo_match " + id]);
     if (o.result === "again") {
-      steps.push(["Add the players to the queue", "!queue_add " + o.queue + " " + all.join(" ")]);
+      steps.push(["Add the players to the queue", "!queue_add " + o.queue + " " + all.map(quote).join(" ")]);
       steps.push(["Start, if it doesn't start by itself", "!queue_start " + o.queue]);
     } else {
       var w = o.result === "1" ? 1 : 0;
-      steps.push(["Add the match with the right players", "/match create queue:" + o.queue + " winners:" + o.teams[w].join(" ") +
-        " losers:" + o.teams[1 - w].join(" ") + (o.result === "draw" ? " draw:True" : "")]);
+      steps.push(["Add the match with the right players", "!match_create " + o.queue + (o.result === "draw" ? " draw" : "") +
+        " winners: " + o.teams[w].map(quote).join(" ") + " losers: " + o.teams[1 - w].map(quote).join(" ")]);
     }
     return steps;
   }
@@ -68,7 +71,6 @@
       var k = p.toLowerCase();
       if (seen[k]) errors.push(p + " is listed twice.");
       seen[k] = true;
-      if (/\s/.test(p)) errors.push("\"" + p + "\" has a space, which the bot can't read. Use the player's username or user ID instead.");
     });
     if (o.teams[0].length !== o.teams[1].length) notes.push("The teams are uneven: " + o.teams[0].length + " against " + o.teams[1].length + ".");
     if (o.original !== "gone" && !o.id) notes.push("Replace NUMBER with the match number, see \"Undo a match\" for how to find it.");
