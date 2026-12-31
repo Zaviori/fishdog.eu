@@ -16,7 +16,7 @@
   function quote(p) { return /^<@\d+>$/.test(p) ? p : '"' + p.replace(/"/g, "") + '"'; }
 
   function parse(text) {
-    var out = { queue: "", id: "", teams: [], names: [] }, skip = false, done = false;
+    var out = { queue: "", id: "", teams: [], names: [] }, skip = false, done = false, header = false;
     // Discord has U+2329 and U+232A around the ranks, some programs turn them into look-alikes
     text = text.replace(/[\u2329\u27e8]/g, "\u3008").replace(/[\u232a\u27e9]/g, "\u3009");
     text.split(/\r?\n/).forEach(function (raw) {
@@ -33,16 +33,19 @@
       if ((m = line.match(/^> ?(.+?) -?\d+ ⟼ -?\d+$/)) && out.teams.length) { out.teams[out.teams.length - 1].push(player(m[1])); return; }
       line = line.replace(/<@!?(\d+)>/g, "@$1");
       if (line.indexOf("@") < 0) {
-        if ((m = line.match(/([^\s:*]+)[*\s]*`?〈-?\d+〉`?$/))) out.names.push(m[1]);
+        if ((m = line.match(/([^\s:*]+)[*\s]*`?〈-?\d+〉`?$/))) { out.names.push(m[1]); header = true; }
         skip = false;
         return;
       }
       if (skip) { skip = false; return; }
       var team = line.split("@").slice(1).map(function (s) {
         // the rank of the next player is left at the end
-        return player(s.replace(/`/g, "").replace(/\s*(?:〈[^〉]*〉|<a?:\w+:\d+>|:\w+:)\s*$/, ""));
+        return player(s.replace(/`/g, "").replace(/\s*(?:〈[^〉]*〉?|<a?:\w+:\d+>|:\w+:)\s*$/, ""));
       }).filter(Boolean);
-      if (team.length) out.teams.push(team);
+      // a long team can be split on several lines, the next team starts after its name
+      if (out.names.length && !header && out.teams.length) out.teams[out.teams.length - 1].push.apply(out.teams[out.teams.length - 1], team);
+      else if (team.length) out.teams.push(team);
+      header = false;
     });
     out.teams = out.teams.filter(function (t) { return t.length; });
     return out;

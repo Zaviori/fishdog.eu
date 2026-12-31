@@ -23,6 +23,8 @@
   #recreate [hidden] { display: none; }
   #recreate textarea, #recreate input[type=text], #recreate select { font: inherit; font-size: .9rem; box-sizing: border-box; width: 100%; padding: .35rem .5rem; border: 1px solid #bbb; border-radius: 6px; background: transparent; color: inherit; }
   #recreate option { color: #222; background: #fff; }
+  .paste { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 1rem; }
+  .paste figure { margin: .8rem 0 0; font-size: .9rem; } .paste img { display: block; width: 100%; max-width: 22rem; height: auto; border-radius: 6px; }
   .field { display: block; margin-top: .8rem; font-size: .9rem; }
   .teams, .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1rem; margin-top: .8rem; }
   fieldset { border: 1px solid #ddd; border-radius: 6px; min-width: 0; margin: 0 0 .5rem; } legend { font-weight: 600; }
@@ -405,8 +407,12 @@ Ratings change as after a normal match.</p>
 <div id="recreate">
 <h4>Make the commands for me</h4>
 <p>Paste the bot's match message, mark who didn't play and write who played instead.</p>
+<div class="paste">
 <label class="field">Match message
-<textarea data-id="paste" rows="5" placeholder="Tryhard has started! ..."></textarea></label>
+<textarea data-id="paste" rows="12" placeholder="Tryhard has started! ..."></textarea></label>
+<figure><figcaption>Copy the whole message, from the title down to "Match id":</figcaption>
+<a href="copy-example.png"><img src="copy-example.png" width="503" height="675" loading="lazy" alt="A match message in Discord, selected from the title Tryhard has started! down to the match id at the bottom"></a></figure>
+</div>
 <p data-id="status" role="status"></p>
 <form data-id="form" hidden>
 <div data-id="teams" class="teams"></div>
@@ -449,6 +455,6 @@ addEventListener("scroll", mark, { passive: true });
 addEventListener("resize", mark);
 mark();
 </script>
-<script src="recreate.js?v=20b0cb7b"></script>
+<script src="recreate.js?v=efd2d4ab"></script>
 </body>
 </html>
