@@ -33,6 +33,8 @@
 <code>=</code> joins the two forms. Replace <code>pickup</code>, <code>@foo</code> and the other example names with your own.</p>
 <div class="layout">
 <nav aria-label="Commands">
+<div><strong>Basics</strong>
+<a href="#basics-join-and-leave-a-queue">Join and leave a queue</a></div>
 <div><strong>Everyone</strong>
 <a href="#joining-queues">Joining queues</a>
 <a href="#personal-settings">Personal settings</a>
@@ -52,8 +54,41 @@
 <div><strong>Admins</strong>
 <a href="#admins-setting-up-queues">Setting up queues</a>
 <a href="#admins-channel-and-season">Channel and season</a></div>
+<div><strong>Cheat sheet</strong>
+<a href="#cheat-sheet-replace-a-player-in-a-match">Replace a player in a match</a>
+<a href="#cheat-sheet-undo-a-match">Undo a match</a>
+<a href="#cheat-sheet-recreate-a-match">Recreate a match</a></div>
 </nav>
 <main>
+<h2>Basics</h2>
+<section id="basics-join-and-leave-a-queue">
+<div class="bar"><h3>Join and leave a queue</h3><button type="button">Copy for Discord</button></div>
+<p><strong>Join</strong><br>
+<code>++</code> – join the default queues<br>
+<code>+pickup</code> – join only pickup</p>
+<p><strong>Leave</strong><br>
+<code>--</code> – leave all queues<br>
+<code>-pickup</code> – leave only pickup</p>
+<p><strong>See who is waiting</strong><br>
+<code>!who</code></p>
+<p><strong>The match started?</strong><br>
+React with ☑ or type <code>!r</code> to check in.</p>
+<pre hidden>**🎮 The basics: join and leave a queue**
+
+**Join**
+`++` – join the default queues
+`+pickup` – join only pickup
+
+**Leave**
+`--` – leave all queues
+`-pickup` – leave only pickup
+
+**See who is waiting**
+`!who`
+
+**The match started?**
+React with ☑ or type `!r` to check in.</pre>
+</section>
 <h2>Everyone</h2>
 <section id="joining-queues">
 <div class="bar"><h3>Joining queues</h3><button type="button">Copy for Discord</button></div>
@@ -453,7 +488,7 @@ No picked captains? The captain is the first player in each team.</pre>
 </section>
 <section id="moderators-matches">
 <div class="bar"><h3>Matches</h3><button type="button">Copy for Discord</button></div>
-<p>Find the number of a running match with <code>!matches</code>, of a finished one with <code>!lg</code>.</p>
+<p>The number of a running match is in <code>!matches</code>. For a finished one, look at its results message: <code>Pickup(12) results</code> is match 12.</p>
 <p><strong>The captains forgot to report, Team-One won</strong><br>
 <code>/match report match_id:12 winner_team:Team-One</code></p>
 <p><strong>It was a draw</strong><br>
@@ -472,7 +507,7 @@ No picked captains? The captain is the first player in each team.</pre>
 <p><strong>Wrong result reported, undo the match and its rating changes</strong><br>
 <code>/stats undo_match match_id:12</code></p>
 <pre hidden>**🛠️ Moderators: matches**
-Find the number of a running match with `!matches`, of a finished one with `!lg`.
+The number of a running match is in `!matches`. For a finished one, look at its results message: `Pickup(12) results` is match 12.
 
 **The captains forgot to report, Team-One won**
 `/match report match_id:12 winner_team:Team-One`
@@ -690,6 +725,98 @@ Maps that are voted out wait in the pool `pickup-q4-rotated`, and maps that were
 
 **Delete all ratings, matches and stats, keep the settings**
 `/stats reset`</pre>
+</section>
+<h2>Cheat sheet</h2>
+<section id="cheat-sheet-replace-a-player-in-a-match">
+<div class="bar"><h3>Replace a player in a match</h3><button type="button">Copy for Discord</button></div>
+<p>Do this after everyone has checked in. The new player takes the same place in the team and can&#x27;t be in another match.</p>
+<p><strong>The players do it themselves</strong><br>
+1. The one who leaves types <code>!subme</code><br>
+2. The one who comes in types <code>!subfor @foo</code> (Foo is the one leaving)</p>
+<p><strong>A moderator does it</strong><br>
+<code>/match sub_player player1:@foo player2:@bar</code><br>
+Foo goes out, Bar comes in. Foo doesn&#x27;t have to do anything.</p>
+<p><strong>Changed your mind?</strong><br>
+Type <code>!subme</code> again to stop looking for a substitute.</p>
+<pre hidden>**📋 Replace a player in a match**
+Do this after everyone has checked in. The new player takes the same place in the team and can&#x27;t be in another match.
+
+**The players do it themselves**
+1. The one who leaves types `!subme`
+2. The one who comes in types `!subfor @foo` (Foo is the one leaving)
+
+**A moderator does it**
+`/match sub_player player1:@foo player2:@bar`
+Foo goes out, Bar comes in. Foo doesn&#x27;t have to do anything.
+
+**Changed your mind?**
+Type `!subme` again to stop looking for a substitute.</pre>
+</section>
+<section id="cheat-sheet-undo-a-match">
+<div class="bar"><h3>Undo a match</h3><button type="button">Copy for Discord</button></div>
+<p>(moderators)</p>
+<p><strong>1. Find the match number</strong><br>
+• In the results message: <code>Pickup(12) results</code> is match 12<br>
+• Or type <code>!rank @foo</code> with someone who played: the number is in brackets after each of their latest rating changes</p>
+<p><strong>2. Undo it</strong><br>
+<code>/stats undo_match match_id:12</code><br>
+Removes the match and gives back the rating changes. There is no confirmation, so check the number first.</p>
+<p><strong>3. Allow the maps again</strong> (if they should be playable right away)<br>
+<code>!cooldown_clear pickup rok, city</code></p>
+<p>Undo a wrong match before the next one is played, later rating changes are not recalculated.</p>
+<p><strong>Is the match still running?</strong> Then cancel it instead:<br>
+<code>!matches</code> shows the number, <code>!cancel_match 12</code> cancels it</p>
+<pre hidden>**📋 Undo a finished match** (moderators)
+
+**1. Find the match number**
+• In the results message: `Pickup(12) results` is match 12
+• Or type `!rank @foo` with someone who played: the number is in brackets after each of their latest rating changes
+
+**2. Undo it**
+`/stats undo_match match_id:12`
+Removes the match and gives back the rating changes. There is no confirmation, so check the number first.
+
+**3. Allow the maps again** (if they should be playable right away)
+`!cooldown_clear pickup rok, city`
+
+Undo a wrong match before the next one is played, later rating changes are not recalculated.
+
+**Is the match still running?** Then cancel it instead:
+`!matches` shows the number, `!cancel_match 12` cancels it</pre>
+</section>
+<section id="cheat-sheet-recreate-a-match">
+<div class="bar"><h3>Recreate a match</h3><button type="button">Copy for Discord</button></div>
+<p>(moderators)</p>
+<p><strong>The match is still running: play it again</strong><br>
+<code>!forceredo 12</code> – everyone goes back to the queue (<code>!matches</code> shows the number)<br>
+<code>!queue_start pickup</code> – start again, if it doesn&#x27;t start by itself</p>
+<p><strong>The match is over or canceled: play it again</strong><br>
+1. <code>!queue_add pickup @foo @bar @baz @qux</code> – add all the players<br>
+2. <code>!queue_start pickup</code> – start, if it doesn&#x27;t start by itself<br>
+The bot makes new teams and a new map vote.</p>
+<p><strong>It was already played, only the result is missing or wrong</strong><br>
+1. Wrong result? Undo the match first, see &quot;Undo a finished match&quot;<br>
+2. Add the right result, winners first:<br>
+<code>/match create queue:pickup winners:@foo @bar losers:@baz @qux</code><br>
+For a draw, add <code>draw:True</code><br>
+Ratings change as after a normal match.</p>
+<pre hidden>**📋 Recreate a match with the same players** (moderators)
+
+**The match is still running: play it again**
+`!forceredo 12` – everyone goes back to the queue (`!matches` shows the number)
+`!queue_start pickup` – start again, if it doesn&#x27;t start by itself
+
+**The match is over or canceled: play it again**
+1. `!queue_add pickup @foo @bar @baz @qux` – add all the players
+2. `!queue_start pickup` – start, if it doesn&#x27;t start by itself
+The bot makes new teams and a new map vote.
+
+**It was already played, only the result is missing or wrong**
+1. Wrong result? Undo the match first, see &quot;Undo a finished match&quot;
+2. Add the right result, winners first:
+`/match create queue:pickup winners:@foo @bar losers:@baz @qux`
+For a draw, add `draw:True`
+Ratings change as after a normal match.</pre>
 </section>
 </main>
 </div>
