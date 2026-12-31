@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's new in the pickup bot</title>
+<style>
+  body { font: 16px/1.6 system-ui, sans-serif; max-width: 62rem; margin: 3rem auto; padding: 0 1rem; color: #222; background: #fff; }
+  h1 { font-size: 1.6rem; margin-bottom: .2rem; } h2 { font-size: 1.3rem; margin-top: 2.5rem; } h3 { font-size: 1.1rem; margin: 0; }
+  .layout { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 2.5rem; }
+  nav { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; font-size: .92rem; }
+  nav div { margin-bottom: 1rem; }
+  nav a { display: block; padding: .15rem .6rem; border-left: 3px solid #ddd; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  nav a[aria-current] { border-color: currentColor; font-weight: 600; }
+  main h2:first-child { margin-top: 0; }
+  section { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; scroll-margin-top: 1rem; }
+  section p { margin: .8rem 0 0; }
+  code { background: #eee; border-radius: 4px; padding: .1em .35em; font-size: .88em; overflow-wrap: anywhere; }
+  button { font: inherit; font-size: .85rem; padding: .25rem .7rem; border: 1px solid #bbb; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
+  #recreate { border-top: 1px solid #ddd; margin-top: 1.2rem; padding-top: 1rem; }
+  #recreate h4 { margin: 0; font-size: 1rem; }
+  #recreate [hidden] { display: none; }
+  #recreate textarea, #recreate input[type=text], #recreate select { font: inherit; font-size: .9rem; box-sizing: border-box; width: 100%; padding: .35rem .5rem; border: 1px solid #bbb; border-radius: 6px; background: transparent; color: inherit; }
+  #recreate option { color: #222; background: #fff; }
+  .field { display: block; margin-top: .8rem; font-size: .9rem; }
+  .teams, .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1rem; margin-top: .8rem; }
+  fieldset { border: 1px solid #ddd; border-radius: 6px; min-width: 0; margin: 0 0 .5rem; } legend { font-weight: 600; }
+  .player { padding: .2rem 0; }
+  .player label { display: flex; align-items: center; gap: .5rem; }
+  .player span { overflow-wrap: anywhere; } .player small { margin-left: auto; white-space: nowrap; }
+  .player.out span { text-decoration: line-through; }
+  .cmd { display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem; margin: .2rem 0 .8rem; }
+  .copy { border: 0; padding: 0; font-size: inherit; white-space: normal; text-align: left; }
+  .copy code::after { content: "\29C9"; margin-left: .5em; opacity: .45; }
+  .copy:hover code { outline: 1px solid currentColor; } .copy:hover code::after { opacity: 1; }
+  .copy.done code::after { content: "\2713 copied"; opacity: 1; } .copy.failed code::after { content: "copy failed"; opacity: 1; }
+  @media (prefers-color-scheme: dark) { body { color: #ddd; background: #161616; } a { color: #8ab4f8; } section, nav a, fieldset, #recreate { border-color: #333; } code { background: #2a2a2a; } button { border-color: #555; } }
+  @media (max-width: 720px) {
+    .layout { display: block; }
+    nav { position: static; max-height: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; margin-bottom: 2rem; }
+    nav a { padding: .3rem .6rem; }
+  }
+</style>
+</head>
+<body>
+<h1>What's new in the pickup bot</h1>
+<p>New commands compared to the old bot, with examples. All the old commands still work. Commands with <code>!</code> and
+slash commands do the same thing; <code>=</code> joins the two forms. Click a command to copy it.</p>
+<p><a href="../">All commands</a></p>
+<div class="layout">
+<nav aria-label="Commands">
+<div><strong>Everyone</strong>
+<a href="#everyone-maps">Maps</a>
+<a href="#everyone-vote-to-redo-a-match">Vote to redo a match</a></div>
+<div><strong>Captains</strong>
+<a href="#captains-redo-a-match">Redo a match</a></div>
+<div><strong>Moderators</strong>
+<a href="#moderators-matches">Matches</a>
+<a href="#moderators-queues">Queues</a>
+<a href="#moderators-maps">Maps</a>
+<a href="#moderators-map-rotation">Map rotation</a></div>
+<div><strong>Admins</strong>
+<a href="#admins-queues-and-settings">Queues and settings</a></div>
+<div><strong>Improved</strong>
+<a href="#improved-works-better-than-before">Works better than before</a></div>
+</nav>
+<main>
+<h2>Everyone</h2>
+<section id="everyone-maps">
+<h3>Maps</h3>
+<p><strong>Maps on cooldown</strong> – which maps were just played and can&#x27;t come up yet<br>
+<button type="button" class="copy" title="Copy"><code>!cooldown pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/map_cooldown queue:pickup</code></button></p>
+<p><strong>Most played maps</strong> – for one queue or all, for a period or since the start<br>
+<button type="button" class="copy" title="Copy"><code>!topmaps</code></button> = <button type="button" class="copy" title="Copy"><code>/top_maps</code></button><br>
+<button type="button" class="copy" title="Copy"><code>!topmaps pickup 30d</code></button> = <button type="button" class="copy" title="Copy"><code>/top_maps queue:pickup period:30d</code></button></p>
+<p><strong>Map pick rates</strong> – how often each map was offered and picked, and which are never chosen<br>
+<button type="button" class="copy" title="Copy"><code>!mapvotes pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/map_votes queue:pickup</code></button></p>
+<p><strong>Map rotation</strong> – which maps are out and when the next rotation is<br>
+<button type="button" class="copy" title="Copy"><code>!rotation pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/map_rotation queue:pickup</code></button></p>
+</section>
+<section id="everyone-vote-to-redo-a-match">
+<h3>Vote to redo a match</h3>
+<p>Off by default, admins turn it on for each queue. At least 80% of the players have to agree, by reacting or typing the command.</p>
+<p><strong>Start a vote, or agree to one</strong><br>
+<button type="button" class="copy" title="Copy"><code>!voteredo</code></button> = <button type="button" class="copy" title="Copy"><code>/voteredo</code></button></p>
+<p><strong>Leave Foo out of the queue after the redo</strong><br>
+<button type="button" class="copy" title="Copy"><code>!voteredo @foo</code></button> = <button type="button" class="copy" title="Copy"><code>/voteredo exclude:@foo</code></button></p>
+</section>
+<h2>Captains</h2>
+<section id="captains-redo-a-match">
+<h3>Redo a match</h3>
+<p>Cancels the match and puts everyone back in the queue. Both captains have to agree, the other one types <button type="button" class="copy" title="Copy"><code>!redo</code></button> or reacts with 🔁.</p>
+<p><strong>Start over</strong><br>
+<button type="button" class="copy" title="Copy"><code>!redo</code></button> = <button type="button" class="copy" title="Copy"><code>/redo</code></button></p>
+<p><strong>Leave out Foo, who is AFK</strong><br>
+<button type="button" class="copy" title="Copy"><code>!redo @foo</code></button> = <button type="button" class="copy" title="Copy"><code>/redo exclude:@foo</code></button></p>
+<p><strong>Move everyone to split</strong><br>
+<button type="button" class="copy" title="Copy"><code>!redo split</code></button> = <button type="button" class="copy" title="Copy"><code>/redo queue:split</code></button></p>
+</section>
+<h2>Moderators</h2>
+<section id="moderators-matches">
+<h3>Matches</h3>
+<p><strong>Redo a match without asking the captains</strong><br>
+<button type="button" class="copy" title="Copy"><code>!forceredo</code></button> = <button type="button" class="copy" title="Copy"><code>/match redo</code></button><br>
+<button type="button" class="copy" title="Copy"><code>!forceredo 12 split @foo</code></button> = <button type="button" class="copy" title="Copy"><code>/match redo match_id:12 queue:split exclude:@foo</code></button></p>
+<p><strong>Add a played match and its result</strong> – the <code>!</code> form is new<br>
+<button type="button" class="copy" title="Copy"><code>!match_create pickup winners: @foo @bar losers: @baz @qux</code></button><br>
+<button type="button" class="copy" title="Copy"><code>/match create queue:pickup winners:@foo @bar losers:@baz @qux</code></button></p>
+<p><strong>Undo a finished match and its rating changes</strong> – the <code>!</code> form is new<br>
+<button type="button" class="copy" title="Copy"><code>!undo_match 12</code></button> = <button type="button" class="copy" title="Copy"><code>/stats undo_match match_id:12</code></button></p>
+</section>
+<section id="moderators-queues">
+<h3>Queues</h3>
+<p>These had only a slash command before, the <code>!</code> forms are new.</p>
+<p><strong>Add players, several at once</strong><br>
+<button type="button" class="copy" title="Copy"><code>!queue_add pickup @foo @bar</code></button><br>
+<button type="button" class="copy" title="Copy"><code>/queue add_player player:@foo queue:pickup</code></button> – one at a time</p>
+<p><strong>Remove players, several at once</strong><br>
+<button type="button" class="copy" title="Copy"><code>!queue_remove pickup @foo @bar</code></button><br>
+<button type="button" class="copy" title="Copy"><code>/queue remove_player player:@foo queues:pickup</code></button> – one at a time</p>
+<p><strong>Start a queue with the players in it</strong><br>
+<button type="button" class="copy" title="Copy"><code>!queue_start pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/queue start queue:pickup</code></button></p>
+<p><strong>Get the queue&#x27;s settings by DM</strong><br>
+<button type="button" class="copy" title="Copy"><code>!queue_show pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/queue show queue:pickup</code></button></p>
+</section>
+<section id="moderators-maps">
+<h3>Maps</h3>
+<p><strong>Copy a map pool to another queue</strong><br>
+<button type="button" class="copy" title="Copy"><code>!poolcopy pickup pickup-q4 tryhard</code></button> = <button type="button" class="copy" title="Copy"><code>/map_pool_copy queue:pickup pool:pickup-q4 target:tryhard</code></button></p>
+<p><strong>Copy it under a new name</strong><br>
+<button type="button" class="copy" title="Copy"><code>!poolcopy pickup pickup-q4 pickup newpool</code></button> = <button type="button" class="copy" title="Copy"><code>/map_pool_copy queue:pickup pool:pickup-q4 target:pickup name:newpool</code></button></p>
+<p><strong>Put maps on cooldown without playing them</strong><br>
+<button type="button" class="copy" title="Copy"><code>!cooldown_add pickup rok, city</code></button> = <button type="button" class="copy" title="Copy"><code>/map_cooldown_add queue:pickup maps:rok, city</code></button></p>
+<p><strong>Take one map off cooldown, or all of them</strong><br>
+<button type="button" class="copy" title="Copy"><code>!cooldown_clear pickup rok</code></button> = <button type="button" class="copy" title="Copy"><code>/map_cooldown_clear queue:pickup maps:rok</code></button><br>
+<button type="button" class="copy" title="Copy"><code>!cooldown_clear pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/map_cooldown_clear queue:pickup</code></button></p>
+</section>
+<section id="moderators-map-rotation">
+<h3>Map rotation</h3>
+<p>Players vote on each map with 👍 or 👎. Maps that are voted out rest for a while, and the ones that were out the longest come back.</p>
+<p><strong>Vote on the 5 least popular maps</strong><br>
+<button type="button" class="copy" title="Copy"><code>!rotatevote pickup least 5</code></button> = <button type="button" class="copy" title="Copy"><code>/map_rotation_vote queue:pickup kind:least popular number:5</code></button></p>
+<p><strong>Vote on the 3 most played maps</strong><br>
+<button type="button" class="copy" title="Copy"><code>!rotatevote pickup most 3</code></button> = <button type="button" class="copy" title="Copy"><code>/map_rotation_vote queue:pickup kind:most played number:3</code></button></p>
+<p><strong>End the vote now and count it</strong><br>
+<button type="button" class="copy" title="Copy"><code>!rotateend pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/map_rotation_end queue:pickup</code></button></p>
+<p><strong>Cancel the vote</strong><br>
+<button type="button" class="copy" title="Copy"><code>!rotatecancel pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/map_rotation_cancel queue:pickup</code></button></p>
+</section>
+<h2>Admins</h2>
+<section id="admins-queues-and-settings">
+<h3>Queues and settings</h3>
+<p><strong>Make a new queue with the settings of another</strong><br>
+<button type="button" class="copy" title="Copy"><code>!queue_clone pickup pickup2</code></button> = <button type="button" class="copy" title="Copy"><code>/queue clone queue:pickup name:pickup2</code></button></p>
+<p><strong>Turn on redo voting</strong><br>
+<button type="button" class="copy" title="Copy"><code>/queue set queue:pickup variable:vote_redo value:on</code></button></p>
+<p><strong>Where players go after a redo if their own queue is full</strong><br>
+<button type="button" class="copy" title="Copy"><code>/queue set queue:pickup variable:redo_queue value:split</code></button></p>
+<p><strong>Wait 10 seconds before a full queue starts, so people can still leave</strong><br>
+<button type="button" class="copy" title="Copy"><code>/queue set queue:pickup variable:start_delay value:10s</code></button></p>
+<p><strong>Share the map cooldown between queues</strong> – give them the same group name<br>
+<button type="button" class="copy" title="Copy"><code>/queue set queue:pickup variable:map_cooldown_group value:main</code></button></p>
+<p><strong>Rotate maps every week</strong><br>
+<button type="button" class="copy" title="Copy"><code>/queue set queue:pickup variable:rotation_interval value:7d</code></button></p>
+</section>
+<h2>Improved</h2>
+<section id="improved-works-better-than-before">
+<h3>Works better than before</h3>
+<p>• Players can be given by display name, with or without the @. Names with spaces go in quotes: <button type="button" class="copy" title="Copy"><code>!rank foo</code></button> or <button type="button" class="copy" title="Copy"><code>!queue_add pickup &quot;foo bar&quot;</code></button><br>
+• A player can be replaced during the check-in: <button type="button" class="copy" title="Copy"><code>/match sub_player player1:@foo player2:@bar</code></button><br>
+• Every queue uses its active map pool, also in the map vote<br>
+• Map cooldowns, map votes and check-ins survive a bot restart<br>
+• If a match fails because of an error, the bot says so and puts the players back in the queue</p>
+</section>
+</main>
+</div>
+<script>
+// click a command to copy it
+document.querySelectorAll(".copy").forEach(function (button) {
+  function show(state) {
+    button.classList.add(state);
+    setTimeout(function () { button.classList.remove(state); }, 1500);
+  }
+  button.addEventListener("click", function () {
+    navigator.clipboard.writeText(button.textContent).then(function () { show("done"); }, function () { show("failed"); });
+  });
+});
+
+// mark the section being read in the menu
+var links = document.querySelectorAll("nav a"), sections = document.querySelectorAll("section");
+function mark() {
+  var current = sections[0];
+  sections.forEach(function (s) { if (s.getBoundingClientRect().top < window.innerHeight / 3) current = s; });
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = sections[sections.length - 1];
+  links.forEach(function (a) {
+    if (a.hash === "#" + current.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+  });
+}
+addEventListener("scroll", mark, { passive: true });
+addEventListener("resize", mark);
+mark();
+</script>
+
+</body>
+</html>
