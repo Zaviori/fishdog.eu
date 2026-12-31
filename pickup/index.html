@@ -408,15 +408,8 @@ Removes the match and gives back the rating changes. There is no confirmation, s
 <section id="cheat-sheet-recreate-a-match">
 <h3>Recreate a match</h3>
 <p>(moderators)</p>
-<p><strong>The match is still running: play it again</strong><br>
-<button type="button" class="copy" title="Copy"><code>!forceredo 12</code></button> – everyone goes back to the queue (<button type="button" class="copy" title="Copy"><code>!matches</code></button> shows the number)<br>
-<button type="button" class="copy" title="Copy"><code>!queue_start pickup</code></button> – start again, if it doesn&#x27;t start by itself</p>
-<p><strong>The match is over or canceled: play it again</strong><br>
-1. <button type="button" class="copy" title="Copy"><code>!queue_add pickup @foo @bar @baz @qux</code></button> – add all the players<br>
-2. <button type="button" class="copy" title="Copy"><code>!queue_start pickup</code></button> – start, if it doesn&#x27;t start by itself<br>
-The bot makes new teams and a new map vote.</p>
-<p><strong>It was already played, only the result is missing or wrong</strong><br>
-1. Wrong result? Undo the match first, see &quot;Undo a finished match&quot;<br>
+<p>1. Undo the wrong match, see &quot;Undo a match&quot; for how to find its number:<br>
+<button type="button" class="copy" title="Copy"><code>!undo_match 12</code></button><br>
 2. Add the right result, winners first:<br>
 <button type="button" class="copy" title="Copy"><code>!match_create pickup winners: @foo @bar losers: @baz @qux</code></button><br>
 For a draw: <button type="button" class="copy" title="Copy"><code>!match_create pickup draw winners: @foo @bar losers: @baz @qux</code></button><br>
@@ -431,8 +424,8 @@ Ratings change as after a normal match.</p>
 <div data-id="teams" class="teams"></div>
 <div class="fields">
 <label class="field">Queue <input type="text" data-id="queue"></label>
-<label class="field">Result <select data-id="result"><option value="">Choose...</option><option value="0">Team 1 won</option><option value="1">Team 2 won</option><option value="draw">Draw</option><option value="again">Not played yet, start it again</option></select></label>
-<label class="field">The original match is <select data-id="original"><option value="running">still running</option><option value="reported">already reported</option><option value="gone">already canceled or undone</option></select></label>
+<label class="field">Result <select data-id="result"><option value="">Choose...</option><option value="0">Team 1 won</option><option value="1">Team 2 won</option><option value="draw">Draw</option></select></label>
+<label class="field">The original match is <select data-id="original"><option value="reported">already reported</option><option value="running">still running</option><option value="gone">already canceled or undone</option></select></label>
 <label class="field">Match number <input type="text" inputmode="numeric" data-id="number"></label>
 </div>
 <ul data-id="notes" role="status"></ul>

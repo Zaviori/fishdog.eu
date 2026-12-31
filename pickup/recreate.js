@@ -46,19 +46,14 @@
     return out;
   }
 
-  // o: queue, id, teams (final players), names, original: running|reported|gone, result: 0|1|draw|again
+  // o: queue, id, teams (final players), names, original: running|reported|gone, result: 0|1|draw
   function commands(o) {
-    var steps = [], id = o.id || "NUMBER", all = o.teams[0].concat(o.teams[1]);
+    var steps = [], id = o.id || "NUMBER";
     if (o.original === "running") steps.push(["Cancel the original match", "!cancel_match " + id]);
     if (o.original === "reported") steps.push(["Undo the original match", "!undo_match " + id]);
-    if (o.result === "again") {
-      steps.push(["Add the players to the queue", "!queue_add " + o.queue + " " + all.map(quote).join(" ")]);
-      steps.push(["Start, if it doesn't start by itself", "!queue_start " + o.queue]);
-    } else {
-      var w = o.result === "1" ? 1 : 0;
-      steps.push(["Add the match with the right players", "!match_create " + o.queue + (o.result === "draw" ? " draw" : "") +
-        " winners: " + o.teams[w].map(quote).join(" ") + " losers: " + o.teams[1 - w].map(quote).join(" ")]);
-    }
+    var w = o.result === "1" ? 1 : 0;
+    steps.push(["Add the match with the right players", "!match_create " + o.queue + (o.result === "draw" ? " draw" : "") +
+      " winners: " + o.teams[w].map(quote).join(" ") + " losers: " + o.teams[1 - w].map(quote).join(" ")]);
     return steps;
   }
 
