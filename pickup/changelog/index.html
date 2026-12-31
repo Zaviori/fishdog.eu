@@ -196,6 +196,7 @@ slash commands do the same thing; <code>=</code> joins the two forms. Click a co
 • A match couldn&#x27;t start if the selected map pool didn&#x27;t exist<br>
 • Map voting didn&#x27;t work if the queue had only map pools and no separate map list<br>
 • Reacting with a number or color that wasn&#x27;t in the vote could cause an error<br>
+• The server link in the match message was broken if the server name had a flag after the port<br>
 • If a match failed to start, the players had already got the start message. Now the match is created first</p>
 </section>
 <section id="bug-fixes-queues-and-maps">
@@ -210,7 +211,8 @@ slash commands do the same thing; <code>=</code> joins the two forms. Click a co
 </section>
 <section id="bug-fixes-settings-and-messages">
 <h3>Settings and messages</h3>
-<p>• One year (<code>1Y</code>) was counted as about 6 days<br>
+<p>• <button type="button" class="copy" title="Copy"><code>/nick nick:foo</code></button> always showed the starting rating, now it shows your own<br>
+• One year (<code>1Y</code>) was counted as about 6 days<br>
 • Exported queue settings with map pools couldn&#x27;t be imported again<br>
 • If saving a setting failed, the bot kept using the unsaved value<br>
 • Extra spaces in settings are removed<br>
@@ -222,7 +224,7 @@ slash commands do the same thing; <code>=</code> joins the two forms. Click a co
 <p>• The bot no longer freezes while it makes the map pictures, and it cleans up the picture files<br>
 • Runs in Docker with its own database, starts again by itself, and saves queues and matches when it&#x27;s stopped<br>
 • The database port is no longer open to the outside<br>
-• 331 automatic tests check the bot before every update<br>
+• 336 automatic tests check the bot before every update<br>
 • The command lists were corrected: !rw was listed but never existed</p>
 </section>
 </main>
