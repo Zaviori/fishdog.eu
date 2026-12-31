@@ -45,7 +45,7 @@
 </head>
 <body>
 <h1>What's new in the pickup bot</h1>
-<p>New commands compared to the old bot, with examples. All the old commands still work. Commands with <code>!</code> and
+<p>New commands with examples, other changes and bug fixes compared to the old bot. All the old commands still work. Commands with <code>!</code> and
 slash commands do the same thing; <code>=</code> joins the two forms. Click a command to copy it.</p>
 <p><a href="../">All commands</a></p>
 <div class="layout">
@@ -62,8 +62,15 @@ slash commands do the same thing; <code>=</code> joins the two forms. Click a co
 <a href="#moderators-map-rotation">Map rotation</a></div>
 <div><strong>Admins</strong>
 <a href="#admins-queues-and-settings">Queues and settings</a></div>
-<div><strong>Improved</strong>
-<a href="#improved-works-better-than-before">Works better than before</a></div>
+<div><strong>Changes</strong>
+<a href="#changes-players-and-matches">Players and matches</a>
+<a href="#changes-maps">Maps</a></div>
+<div><strong>Bug fixes</strong>
+<a href="#bug-fixes-matches">Matches</a>
+<a href="#bug-fixes-queues-and-maps">Queues and maps</a>
+<a href="#bug-fixes-settings-and-messages">Settings and messages</a></div>
+<div><strong>Behind the scenes</strong>
+<a href="#behind-the-scenes-hosting">Hosting</a></div>
 </nav>
 <main>
 <h2>Everyone</h2>
@@ -164,14 +171,59 @@ slash commands do the same thing; <code>=</code> joins the two forms. Click a co
 <p><strong>Rotate maps every week</strong><br>
 <button type="button" class="copy" title="Copy"><code>/queue set queue:pickup variable:rotation_interval value:7d</code></button></p>
 </section>
-<h2>Improved</h2>
-<section id="improved-works-better-than-before">
-<h3>Works better than before</h3>
-<p>• Players can be given by display name, with or without the @. Names with spaces go in quotes: <button type="button" class="copy" title="Copy"><code>!rank foo</code></button> or <button type="button" class="copy" title="Copy"><code>!queue_add pickup &quot;foo bar&quot;</code></button><br>
-• A player can be replaced during the check-in: <button type="button" class="copy" title="Copy"><code>/match sub_player player1:@foo player2:@bar</code></button><br>
-• Every queue uses its active map pool, also in the map vote<br>
-• Map cooldowns, map votes and check-ins survive a bot restart<br>
-• If a match fails because of an error, the bot says so and puts the players back in the queue</p>
+<h2>Changes</h2>
+<section id="changes-players-and-matches">
+<h3>Players and matches</h3>
+<p>• Commands find players by display name too, with or without the @. Names with spaces go in quotes: <button type="button" class="copy" title="Copy"><code>!queue_add pickup &quot;foo bar&quot;</code></button><br>
+• If two players have the same name, the bot asks for a mention or username instead of picking one<br>
+• <button type="button" class="copy" title="Copy"><code>!lg split</code></button> shows the queue&#x27;s last match even if a player is called split<br>
+• If a match fails because of an error, the bot says so and puts the players back in the queue if it can. Before, the match just disappeared<br>
+• Votes and check-ins in a running match survive a bot restart</p>
+</section>
+<section id="changes-maps">
+<h3>Maps</h3>
+<p>• Every queue always uses a map pool. The separate map list and the default pool setting are gone, old lists were turned into a pool<br>
+• A new queue starts with an empty pool called default<br>
+• The pool in use can&#x27;t be deleted, and a pool that doesn&#x27;t exist can&#x27;t be selected<br>
+• The bot tells you when a match starts without maps because the pool is empty<br>
+• Map cooldowns are kept when the bot restarts, and queues can share them<br>
+• Slash commands suggest pool names while you type</p>
+</section>
+<h2>Bug fixes</h2>
+<section id="bug-fixes-matches">
+<h3>Matches</h3>
+<p>• Replacing a player during the check-in gave an error. Now the new player is asked to check in and the old player&#x27;s votes are dropped: <button type="button" class="copy" title="Copy"><code>/match sub_player player1:@foo player2:@bar</code></button><br>
+• A match couldn&#x27;t start if the selected map pool didn&#x27;t exist<br>
+• Map voting didn&#x27;t work if the queue had only map pools and no separate map list<br>
+• Reacting with a number or color that wasn&#x27;t in the vote could cause an error<br>
+• If a match failed to start, the players had already got the start message. Now the match is created first</p>
+</section>
+<section id="bug-fixes-queues-and-maps">
+<h3>Queues and maps</h3>
+<p>• Starting a queue with too few players did nothing, now it tells why<br>
+• Queues could be created with an impossible size, now it has to be 2–100<br>
+• A queue could be renamed to a name that was already in use<br>
+• A queue could be deleted in the middle of its match, now the bot refuses<br>
+• Deleting a queue needed its name in exactly the right upper and lower case<br>
+• Players in a deleted queue are now removed properly and told about it<br>
+• Setting the map cooldown to 0 kept every played map on cooldown instead of none</p>
+</section>
+<section id="bug-fixes-settings-and-messages">
+<h3>Settings and messages</h3>
+<p>• One year (<code>1Y</code>) was counted as about 6 days<br>
+• Exported queue settings with map pools couldn&#x27;t be imported again<br>
+• If saving a setting failed, the bot kept using the unsaved value<br>
+• Extra spaces in settings are removed<br>
+• Errors in slash commands weren&#x27;t logged properly, which made them hard to track down</p>
+</section>
+<h2>Behind the scenes</h2>
+<section id="behind-the-scenes-hosting">
+<h3>Hosting</h3>
+<p>• The bot no longer freezes while it makes the map pictures, and it cleans up the picture files<br>
+• Runs in Docker with its own database, starts again by itself, and saves queues and matches when it&#x27;s stopped<br>
+• The database port is no longer open to the outside<br>
+• 331 automatic tests check the bot before every update<br>
+• The command lists were corrected: !rw was listed but never existed</p>
 </section>
 </main>
 </div>
