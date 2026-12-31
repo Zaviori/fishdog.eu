@@ -5,27 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pickup bot commands</title>
 <style>
-  body { font: 16px/1.6 system-ui, sans-serif; max-width: 46rem; margin: 3rem auto; padding: 0 1rem; color: #222; background: #fff; }
+  body { font: 16px/1.6 system-ui, sans-serif; max-width: 62rem; margin: 3rem auto; padding: 0 1rem; color: #222; background: #fff; }
   h1 { font-size: 1.6rem; margin-bottom: .2rem; } h2 { font-size: 1.3rem; margin-top: 2.5rem; } h3 { font-size: 1.1rem; margin: 0; }
-  nav ul { list-style: none; padding: 0; }
+  .layout { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 2.5rem; }
+  nav { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; font-size: .92rem; }
+  nav div { margin-bottom: 1rem; }
+  nav a { display: block; padding: .15rem .6rem; border-left: 3px solid #ddd; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  nav a[aria-current] { border-color: currentColor; font-weight: 600; }
+  main h2:first-child { margin-top: 0; }
   section { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; scroll-margin-top: 1rem; }
   .bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
   section p { margin: .8rem 0 0; }
   code { background: #eee; border-radius: 4px; padding: .1em .35em; font-size: .88em; overflow-wrap: anywhere; }
   button { font: inherit; font-size: .85rem; padding: .25rem .7rem; border: 1px solid #bbb; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
-  @media (prefers-color-scheme: dark) { body { color: #ddd; background: #161616; } a { color: #8ab4f8; } section { border-color: #333; } code { background: #2a2a2a; } button { border-color: #555; } }
+  @media (prefers-color-scheme: dark) { body { color: #ddd; background: #161616; } a { color: #8ab4f8; } section, nav a { border-color: #333; } code { background: #2a2a2a; } button { border-color: #555; } }
+  @media (max-width: 720px) {
+    .layout { display: block; }
+    nav { position: static; max-height: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; margin-bottom: 2rem; }
+    nav a { padding: .3rem .6rem; }
+  }
 </style>
 </head>
 <body>
 <h1>Pickup bot commands</h1>
 <p>Examples for every command of the pickup bot. Commands with <code>!</code> and slash commands do the same thing;
 <code>=</code> joins the two forms. Replace <code>pickup</code>, <code>@foo</code> and the other example names with your own.</p>
-<nav><ul>
-<li><strong>Everyone:</strong> <a href="#joining-queues">Joining queues</a> · <a href="#personal-settings">Personal settings</a> · <a href="#playing-a-match">Playing a match</a> · <a href="#maps">Maps</a> · <a href="#stats-and-ratings">Stats and ratings</a></li>
-<li><strong>Captains:</strong> <a href="#captains-reporting-the-result">Reporting the result</a> · <a href="#captains-redo-a-match">Redo a match</a> · <a href="#captains-picking-teams">Picking teams</a></li>
-<li><strong>Moderators:</strong> <a href="#moderators-queues">Queues</a> · <a href="#moderators-matches">Matches</a> · <a href="#moderators-maps">Maps</a> · <a href="#moderators-map-rotation">Map rotation</a> · <a href="#moderators-ratings">Ratings</a></li>
-<li><strong>Admins:</strong> <a href="#admins-setting-up-queues">Setting up queues</a> · <a href="#admins-channel-and-season">Channel and season</a></li>
-</ul></nav>
+<div class="layout">
+<nav aria-label="Commands">
+<div><strong>Everyone</strong>
+<a href="#joining-queues">Joining queues</a>
+<a href="#personal-settings">Personal settings</a>
+<a href="#playing-a-match">Playing a match</a>
+<a href="#maps">Maps</a>
+<a href="#stats-and-ratings">Stats and ratings</a></div>
+<div><strong>Captains</strong>
+<a href="#captains-reporting-the-result">Reporting the result</a>
+<a href="#captains-redo-a-match">Redo a match</a>
+<a href="#captains-picking-teams">Picking teams</a></div>
+<div><strong>Moderators</strong>
+<a href="#moderators-queues">Queues</a>
+<a href="#moderators-matches">Matches</a>
+<a href="#moderators-maps">Maps</a>
+<a href="#moderators-map-rotation">Map rotation</a>
+<a href="#moderators-ratings">Ratings</a></div>
+<div><strong>Admins</strong>
+<a href="#admins-setting-up-queues">Setting up queues</a>
+<a href="#admins-channel-and-season">Channel and season</a></div>
+</nav>
+<main>
 <h2>Everyone</h2>
 <section id="joining-queues">
 <div class="bar"><h3>Joining queues</h3><button type="button">Copy for Discord</button></div>
@@ -663,6 +691,8 @@ Maps that are voted out wait in the pool `pickup-q4-rotated`, and maps that were
 **Delete all ratings, matches and stats, keep the settings**
 `/stats reset`</pre>
 </section>
+</main>
+</div>
 <script>
 document.querySelectorAll("section button").forEach(function (button) {
   button.addEventListener("click", function () {
@@ -672,6 +702,20 @@ document.querySelectorAll("section button").forEach(function (button) {
     setTimeout(function () { button.textContent = "Copy for Discord"; }, 2000);
   });
 });
+
+// mark the section being read in the menu
+var links = document.querySelectorAll("nav a"), sections = document.querySelectorAll("section");
+function mark() {
+  var current = sections[0];
+  sections.forEach(function (s) { if (s.getBoundingClientRect().top < window.innerHeight / 3) current = s; });
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = sections[sections.length - 1];
+  links.forEach(function (a) {
+    if (a.hash === "#" + current.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+  });
+}
+addEventListener("scroll", mark, { passive: true });
+addEventListener("resize", mark);
+mark();
 </script>
 </body>
 </html>
