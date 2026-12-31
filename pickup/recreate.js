@@ -17,6 +17,8 @@
 
   function parse(text) {
     var out = { queue: "", id: "", teams: [], names: [] }, skip = false, done = false;
+    // Discord has U+2329 and U+232A around the ranks, some programs turn them into look-alikes
+    text = text.replace(/[\u2329\u27e8]/g, "\u3008").replace(/[\u232a\u27e9]/g, "\u3009");
     text.split(/\r?\n/).forEach(function (raw) {
       var line = clean(raw), m;
       if (!line) return;
