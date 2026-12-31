@@ -12,8 +12,8 @@
     return id ? "<@" + id[1] + ">" : s;
   }
 
-  // the bot reads names with spaces only in quotes
-  function quote(p) { return /\s/.test(p) ? '"' + p.replace(/"/g, "") + '"' : p; }
+  // names go in quotes, the bot can't read one with spaces otherwise; mentions stay as they are
+  function quote(p) { return /^<@\d+>$/.test(p) ? p : '"' + p.replace(/"/g, "") + '"'; }
 
   function parse(text) {
     var out = { queue: "", id: "", teams: [], names: [] }, skip = false, done = false;
