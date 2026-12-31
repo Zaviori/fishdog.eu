@@ -19,7 +19,20 @@
   section p { margin: .8rem 0 0; }
   code { background: #eee; border-radius: 4px; padding: .1em .35em; font-size: .88em; overflow-wrap: anywhere; }
   button { font: inherit; font-size: .85rem; padding: .25rem .7rem; border: 1px solid #bbb; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
-  @media (prefers-color-scheme: dark) { body { color: #ddd; background: #161616; } a { color: #8ab4f8; } section, nav a { border-color: #333; } code { background: #2a2a2a; } button { border-color: #555; } }
+  #recreate { border-top: 1px solid #ddd; margin-top: 1.2rem; padding-top: 1rem; }
+  #recreate h4 { margin: 0; font-size: 1rem; }
+  #recreate [hidden] { display: none; }
+  #recreate textarea, #recreate input[type=text], #recreate select { font: inherit; font-size: .9rem; box-sizing: border-box; width: 100%; padding: .35rem .5rem; border: 1px solid #bbb; border-radius: 6px; background: transparent; color: inherit; }
+  #recreate option { color: #222; background: #fff; }
+  .field { display: block; margin-top: .8rem; font-size: .9rem; }
+  .teams, .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1rem; margin-top: .8rem; }
+  fieldset { border: 1px solid #ddd; border-radius: 6px; min-width: 0; margin: 0 0 .5rem; } legend { font-weight: 600; }
+  .player { padding: .2rem 0; }
+  .player label { display: flex; align-items: center; gap: .5rem; }
+  .player span { overflow-wrap: anywhere; } .player small { margin-left: auto; white-space: nowrap; }
+  .player.out span { text-decoration: line-through; }
+  .cmd { display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem; margin: .2rem 0 .8rem; }
+  @media (prefers-color-scheme: dark) { body { color: #ddd; background: #161616; } a { color: #8ab4f8; } section, nav a, fieldset, #recreate { border-color: #333; } code { background: #2a2a2a; } button { border-color: #555; } }
   @media (max-width: 720px) {
     .layout { display: block; }
     nav { position: static; max-height: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; margin-bottom: 2rem; }
@@ -800,6 +813,24 @@ The bot makes new teams and a new map vote.</p>
 <code>/match create queue:pickup winners:@foo @bar losers:@baz @qux</code><br>
 For a draw, add <code>draw:True</code><br>
 Ratings change as after a normal match.</p>
+<div id="recreate">
+<h4>Make the commands for me</h4>
+<p>Paste the bot's match message, mark who didn't play and write who played instead.</p>
+<label class="field">Match message
+<textarea data-id="paste" rows="5" placeholder="Tryhard has started! ..."></textarea></label>
+<p data-id="status" role="status"></p>
+<form data-id="form" hidden>
+<div data-id="teams" class="teams"></div>
+<div class="fields">
+<label class="field">Queue <input type="text" data-id="queue"></label>
+<label class="field">Result <select data-id="result"><option value="">Choose...</option><option value="0">Team 1 won</option><option value="1">Team 2 won</option><option value="draw">Draw</option><option value="again">Not played yet, start it again</option></select></label>
+<label class="field">The original match is <select data-id="original"><option value="running">still running</option><option value="reported">already reported</option><option value="gone">already canceled or undone</option></select></label>
+<label class="field">Match number <input type="text" inputmode="numeric" data-id="number"></label>
+</div>
+<ul data-id="notes" role="status"></ul>
+<ol data-id="out"></ol>
+</form>
+</div>
 <pre hidden>**📋 Recreate a match with the same players** (moderators)
 
 **The match is still running: play it again**
@@ -821,7 +852,7 @@ Ratings change as after a normal match.</pre>
 </main>
 </div>
 <script>
-document.querySelectorAll("section button").forEach(function (button) {
+document.querySelectorAll(".bar button").forEach(function (button) {
   button.addEventListener("click", function () {
     var text = button.closest("section").querySelector("pre").textContent;
     navigator.clipboard.writeText(text).then(function () { button.textContent = "Copied"; },
@@ -844,5 +875,6 @@ addEventListener("scroll", mark, { passive: true });
 addEventListener("resize", mark);
 mark();
 </script>
+<script src="recreate.js"></script>
 </body>
 </html>
