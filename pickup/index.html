@@ -76,7 +76,8 @@ Click a command to copy it.</p>
 <div><strong>Cheat sheet</strong>
 <a href="#cheat-sheet-replace-a-player-in-a-match">Replace a player in a match</a>
 <a href="#cheat-sheet-undo-a-match">Undo a match</a>
-<a href="#cheat-sheet-recreate-a-match">Recreate a match</a></div>
+<a href="#cheat-sheet-recreate-a-match">Recreate a match</a>
+<a href="#cheat-sheet-turn-autostart-on-or-off">Turn autostart on or off</a></div>
 </nav>
 <main>
 <h2>Basics</h2>
@@ -426,6 +427,18 @@ Ratings change as after a normal match.</p>
 <ol data-id="out"></ol>
 </form>
 </div>
+</section>
+<section id="cheat-sheet-turn-autostart-on-or-off">
+<h3>Turn autostart on or off</h3>
+<p>(admins)<br>
+With autostart on, a match starts by itself when the queue is full. Each queue has its own setting.</p>
+<p><strong>Turn it off</strong><br>
+<button type="button" class="copy" title="Copy"><code>!set_queue_cfg pickup {&quot;autostart&quot;: &quot;off&quot;}</code></button> = <button type="button" class="copy" title="Copy"><code>/queue set queue:pickup variable:autostart value:off</code></button></p>
+<p><strong>Start the match yourself while it&#x27;s off</strong> (moderators)<br>
+<button type="button" class="copy" title="Copy"><code>!queue_start pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/queue start queue:pickup</code></button></p>
+<p><strong>Turn it back on</strong><br>
+<button type="button" class="copy" title="Copy"><code>!set_queue_cfg pickup {&quot;autostart&quot;: &quot;on&quot;}</code></button> = <button type="button" class="copy" title="Copy"><code>/queue set queue:pickup variable:autostart value:on</code></button><br>
+If the queue is already full, the match starts right away.</p>
 </section>
 </main>
 </div>
