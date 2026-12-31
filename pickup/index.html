@@ -21,7 +21,8 @@
 <p>Examples for every command of the pickup bot. Commands with <code>!</code> and slash commands do the same thing;
 <code>=</code> joins the two forms. Replace <code>pickup</code>, <code>@foo</code> and the other example names with your own.</p>
 <nav><ul>
-<li><strong>Everyone:</strong> <a href="#joining-queues">Joining queues</a> · <a href="#personal-settings">Personal settings</a> · <a href="#playing-a-match">Playing a match</a> · <a href="#redo-a-match">Redo a match</a> · <a href="#picking-teams">Picking teams</a> · <a href="#maps">Maps</a> · <a href="#stats-and-ratings">Stats and ratings</a></li>
+<li><strong>Everyone:</strong> <a href="#joining-queues">Joining queues</a> · <a href="#personal-settings">Personal settings</a> · <a href="#playing-a-match">Playing a match</a> · <a href="#maps">Maps</a> · <a href="#stats-and-ratings">Stats and ratings</a></li>
+<li><strong>Captains:</strong> <a href="#captains-reporting-the-result">Reporting the result</a> · <a href="#captains-redo-a-match">Redo a match</a> · <a href="#captains-picking-teams">Picking teams</a></li>
 <li><strong>Moderators:</strong> <a href="#moderators-queues">Queues</a> · <a href="#moderators-matches">Matches</a> · <a href="#moderators-maps">Maps</a> · <a href="#moderators-map-rotation">Map rotation</a> · <a href="#moderators-ratings">Ratings</a></li>
 <li><strong>Admins:</strong> <a href="#admins-setting-up-queues">Setting up queues</a> · <a href="#admins-channel-and-season">Channel and season</a></li>
 </ul></nav>
@@ -146,15 +147,12 @@
 <code>!subme</code> = <code>/subme</code></p>
 <p><strong>I&#x27;ll play instead of Foo</strong><br>
 <code>!subfor @foo</code> = <code>/subfor player:@foo</code></p>
-<p><strong>We lost</strong> (captain of the losing team)<br>
-<code>!rl</code> = <code>/report result:loss</code></p>
-<p><strong>It was a draw</strong> (both captains)<br>
-<code>!rd</code> = <code>/report result:draw</code></p>
-<p><strong>Let&#x27;s cancel this match</strong> (both captains)<br>
-<code>!rc</code> = <code>/report result:abort</code></p>
+<p><strong>Most of us want to start over, let&#x27;s vote</strong> (only if turned on for the queue)<br>
+<code>!voteredo</code> = <code>/voteredo</code> – at least 80% of the players have to agree<br>
+<code>!voteredo @foo</code> = <code>/voteredo exclude:@foo</code> – leave Foo out of the queue</p>
 <p><strong>Who starts?</strong><br>
 <code>/cointoss side:heads</code></p>
-<p>No picked captains? The captain is the first player in each team.</p>
+<p>The captains report the result.</p>
 <pre hidden>**⚔️ Playing a match**
 
 **The match started, I&#x27;m here**
@@ -175,75 +173,14 @@
 **I&#x27;ll play instead of Foo**
 `!subfor @foo` = `/subfor player:@foo`
 
-**We lost** (captain of the losing team)
-`!rl` = `/report result:loss`
-
-**It was a draw** (both captains)
-`!rd` = `/report result:draw`
-
-**Let&#x27;s cancel this match** (both captains)
-`!rc` = `/report result:abort`
+**Most of us want to start over, let&#x27;s vote** (only if turned on for the queue)
+`!voteredo` = `/voteredo` – at least 80% of the players have to agree
+`!voteredo @foo` = `/voteredo exclude:@foo` – leave Foo out of the queue
 
 **Who starts?**
 `/cointoss side:heads`
 
-No picked captains? The captain is the first player in each team.</pre>
-</section>
-<section id="redo-a-match">
-<div class="bar"><h3>Redo a match</h3><button type="button">Copy for Discord</button></div>
-<p>Cancels the match and puts everyone back in the queue. Both captains have to agree.</p>
-<p><strong>Bad teams or maps, let&#x27;s start over</strong><br>
-<code>!redo</code> = <code>/redo</code></p>
-<p><strong>Foo is AFK, redo without them</strong><br>
-<code>!redo @foo</code> = <code>/redo exclude:@foo</code></p>
-<p><strong>More people showed up, move everyone to split</strong><br>
-<code>!redo split</code> = <code>/redo queue:split</code></p>
-<p><strong>Both: move to split without Foo</strong><br>
-<code>!redo split @foo</code> = <code>/redo queue:split exclude:@foo</code></p>
-<p>The other captain types the same command, just <code>!redo</code>, or reacts with 🔁.</p>
-<p><strong>The captains don&#x27;t agree, let all players vote</strong> (only if turned on for the queue)<br>
-<code>!voteredo</code> = <code>/voteredo</code> – at least 80% have to agree<br>
-<code>!voteredo @foo</code> = <code>/voteredo exclude:@foo</code> – leave Foo out</p>
-<pre hidden>**🔁 Redo a match**
-Cancels the match and puts everyone back in the queue. Both captains have to agree.
-
-**Bad teams or maps, let&#x27;s start over**
-`!redo` = `/redo`
-
-**Foo is AFK, redo without them**
-`!redo @foo` = `/redo exclude:@foo`
-
-**More people showed up, move everyone to split**
-`!redo split` = `/redo queue:split`
-
-**Both: move to split without Foo**
-`!redo split @foo` = `/redo queue:split exclude:@foo`
-
-The other captain types the same command, just `!redo`, or reacts with 🔁.
-
-**The captains don&#x27;t agree, let all players vote** (only if turned on for the queue)
-`!voteredo` = `/voteredo` – at least 80% have to agree
-`!voteredo @foo` = `/voteredo exclude:@foo` – leave Foo out</pre>
-</section>
-<section id="picking-teams">
-<div class="bar"><h3>Picking teams</h3><button type="button">Copy for Discord</button></div>
-<p>(only in queues where captains pick the players)</p>
-<p><strong>Pick Foo to my team</strong> (captain, on your turn)<br>
-<code>!p @foo</code> = <code>/pick player:@foo</code></p>
-<p><strong>I don&#x27;t want to be the captain</strong><br>
-<code>!capme</code> = <code>/capme</code> – before you have picked anyone</p>
-<p><strong>I&#x27;ll be the captain of Team-One</strong><br>
-<code>!capfor Team-One</code> = <code>/capfor team:Team-One</code></p>
-<pre hidden>**👥 Picking teams** (only in queues where captains pick the players)
-
-**Pick Foo to my team** (captain, on your turn)
-`!p @foo` = `/pick player:@foo`
-
-**I don&#x27;t want to be the captain**
-`!capme` = `/capme` – before you have picked anyone
-
-**I&#x27;ll be the captain of Team-One**
-`!capfor Team-One` = `/capfor team:Team-One`</pre>
+The captains report the result.</pre>
 </section>
 <section id="maps">
 <div class="bar"><h3>Maps</h3><button type="button">Copy for Discord</button></div>
@@ -345,6 +282,82 @@ The bot posts each map with its picture. React 👍 to take it out or 👎 to ke
 
 **Where is the full command list?**
 `/commands`</pre>
+</section>
+<h2>Captains</h2>
+<section id="captains-reporting-the-result">
+<div class="bar"><h3>Reporting the result</h3><button type="button">Copy for Discord</button></div>
+<p>No picked captains? The captain is the first player in each team.</p>
+<p><strong>We lost</strong> (captain of the losing team)<br>
+<code>!rl</code> = <code>/report result:loss</code></p>
+<p><strong>It was a draw</strong> (both captains)<br>
+<code>!rd</code> = <code>/report result:draw</code></p>
+<p><strong>Let&#x27;s cancel this match, nobody goes back to the queue</strong> (both captains)<br>
+<code>!rc</code> = <code>/report result:abort</code></p>
+<p>Want to play again with the same people? Use <code>!redo</code> instead.</p>
+<pre hidden>**🏁 Captains: reporting the result**
+No picked captains? The captain is the first player in each team.
+
+**We lost** (captain of the losing team)
+`!rl` = `/report result:loss`
+
+**It was a draw** (both captains)
+`!rd` = `/report result:draw`
+
+**Let&#x27;s cancel this match, nobody goes back to the queue** (both captains)
+`!rc` = `/report result:abort`
+
+Want to play again with the same people? Use `!redo` instead.</pre>
+</section>
+<section id="captains-redo-a-match">
+<div class="bar"><h3>Redo a match</h3><button type="button">Copy for Discord</button></div>
+<p>Cancels the match and puts everyone back in the queue. Both captains have to agree.</p>
+<p><strong>Bad teams or maps, let&#x27;s start over</strong><br>
+<code>!redo</code> = <code>/redo</code></p>
+<p><strong>Foo is AFK, redo without them</strong><br>
+<code>!redo @foo</code> = <code>/redo exclude:@foo</code></p>
+<p><strong>More people showed up, move everyone to split</strong><br>
+<code>!redo split</code> = <code>/redo queue:split</code></p>
+<p><strong>Both: move to split without Foo</strong><br>
+<code>!redo split @foo</code> = <code>/redo queue:split exclude:@foo</code></p>
+<p>The other captain types the same command, just <code>!redo</code>, or reacts with 🔁.<br>
+No picked captains? The captain is the first player in each team.</p>
+<pre hidden>**🔁 Captains: redo a match**
+Cancels the match and puts everyone back in the queue. Both captains have to agree.
+
+**Bad teams or maps, let&#x27;s start over**
+`!redo` = `/redo`
+
+**Foo is AFK, redo without them**
+`!redo @foo` = `/redo exclude:@foo`
+
+**More people showed up, move everyone to split**
+`!redo split` = `/redo queue:split`
+
+**Both: move to split without Foo**
+`!redo split @foo` = `/redo queue:split exclude:@foo`
+
+The other captain types the same command, just `!redo`, or reacts with 🔁.
+No picked captains? The captain is the first player in each team.</pre>
+</section>
+<section id="captains-picking-teams">
+<div class="bar"><h3>Picking teams</h3><button type="button">Copy for Discord</button></div>
+<p>(only in queues where captains pick the players)</p>
+<p><strong>Pick Foo to my team</strong> (captain, on your turn)<br>
+<code>!p @foo</code> = <code>/pick player:@foo</code></p>
+<p><strong>I don&#x27;t want to be the captain</strong><br>
+<code>!capme</code> = <code>/capme</code> – before you have picked anyone</p>
+<p><strong>I&#x27;ll be the captain of Team-One</strong><br>
+<code>!capfor Team-One</code> = <code>/capfor team:Team-One</code></p>
+<pre hidden>**👥 Captains: picking teams** (only in queues where captains pick the players)
+
+**Pick Foo to my team** (captain, on your turn)
+`!p @foo` = `/pick player:@foo`
+
+**I don&#x27;t want to be the captain**
+`!capme` = `/capme` – before you have picked anyone
+
+**I&#x27;ll be the captain of Team-One**
+`!capfor Team-One` = `/capfor team:Team-One`</pre>
 </section>
 <h2>Moderators</h2>
 <section id="moderators-queues">
