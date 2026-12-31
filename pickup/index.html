@@ -77,7 +77,8 @@ Click a command to copy it.</p>
 <a href="#cheat-sheet-replace-a-player-in-a-match">Replace a player in a match</a>
 <a href="#cheat-sheet-undo-a-match">Undo a match</a>
 <a href="#cheat-sheet-recreate-a-match">Recreate a match</a>
-<a href="#cheat-sheet-turn-autostart-on-or-off">Turn autostart on or off</a></div>
+<a href="#cheat-sheet-turn-autostart-on-or-off">Turn autostart on or off</a>
+<a href="#cheat-sheet-pull-matches-from-a-queue">Pull matches from a queue</a></div>
 </nav>
 <main>
 <h2>Basics</h2>
@@ -439,6 +440,22 @@ With autostart on, a match starts by itself when the queue is full. Each queue h
 <p><strong>Turn it back on</strong><br>
 <button type="button" class="copy" title="Copy"><code>!set_queue_cfg pickup {&quot;autostart&quot;: &quot;on&quot;}</code></button> = <button type="button" class="copy" title="Copy"><code>/queue set queue:pickup variable:autostart value:on</code></button><br>
 If the queue is already full, the match starts right away.</p>
+</section>
+<section id="cheat-sheet-pull-matches-from-a-queue">
+<h3>Pull matches from a queue</h3>
+<p>(moderators)<br>
+For queues with autostart off, or to start before the queue is full. The bot makes the teams.</p>
+<p><strong>1. See who is waiting</strong><br>
+<button type="button" class="copy" title="Copy"><code>!who split</code></button> = <button type="button" class="copy" title="Copy"><code>/who queues:split</code></button></p>
+<p><strong>2. Pull one match with everyone in the queue</strong><br>
+<button type="button" class="copy" title="Copy"><code>!queue_start split</code></button> = <button type="button" class="copy" title="Copy"><code>/queue start queue:split</code></button></p>
+<p><strong>Or pull several matches at once</strong><br>
+<button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:8</code></button> – as many 4v4 matches as there are players for<br>
+<button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:10</code></button> – 5v5 matches<br>
+<button type="button" class="copy" title="Copy"><code>/queue split queue:split</code></button> – two equal matches<br>
+The first in the queue play first, anyone left over stays in the queue.</p>
+<p><strong>Put players of the same level in the same match</strong><br>
+<button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:8 sort_by_rating:True</code></button> – the 8 highest rated in the first match, the next 8 in the second</p>
 </section>
 </main>
 </div>
