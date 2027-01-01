@@ -99,7 +99,7 @@ slash commands do the same thing; <code>=</code> joins the two forms. Click a co
 <h2>Captains</h2>
 <section id="captains-redo-a-match">
 <h3>Redo a match</h3>
-<p>Cancels the match and puts everyone back in the queue. Both captains have to agree, the other one types <button type="button" class="copy" title="Copy"><code>!redo</code></button> or reacts with 🔁.</p>
+<p>Cancels the match and puts everyone back at the front of the queue. Players who joined meanwhile wait behind them. Both captains have to agree, the other one types <button type="button" class="copy" title="Copy"><code>!redo</code></button> or reacts with 🔁.</p>
 <p><strong>Start over</strong><br>
 <button type="button" class="copy" title="Copy"><code>!redo</code></button> = <button type="button" class="copy" title="Copy"><code>/redo</code></button></p>
 <p><strong>Leave out Foo, who is AFK</strong><br>
@@ -166,8 +166,6 @@ slash commands do the same thing; <code>=</code> joins the two forms. Click a co
 <button type="button" class="copy" title="Copy"><code>!queue_clone pickup pickup2</code></button> = <button type="button" class="copy" title="Copy"><code>/queue clone queue:pickup name:pickup2</code></button></p>
 <p><strong>Turn on redo voting</strong><br>
 <button type="button" class="copy" title="Copy"><code>/queue set queue:pickup variable:vote_redo value:on</code></button></p>
-<p><strong>Where players go after a redo if their own queue is full</strong><br>
-<button type="button" class="copy" title="Copy"><code>/queue set queue:pickup variable:redo_queue value:split</code></button></p>
 <p><strong>Wait 10 seconds before a full queue starts, so people can still leave</strong><br>
 <button type="button" class="copy" title="Copy"><code>/queue set queue:pickup variable:start_delay value:10s</code></button></p>
 <p><strong>Share the map cooldown between queues</strong> – give them the same group name<br>
