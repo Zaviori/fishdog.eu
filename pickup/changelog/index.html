@@ -115,6 +115,8 @@ slash commands do the same thing; <code>=</code> joins the two forms. Click a co
 <button type="button" class="copy" title="Copy"><code>!forceredo 12 split @foo</code></button> = <button type="button" class="copy" title="Copy"><code>/match redo match_id:12 queue:split exclude:@foo</code></button></p>
 <p><strong>Redraw even teams without asking the captains</strong>, for example after a captain was replaced<br>
 <button type="button" class="copy" title="Copy"><code>!forceredraw 12</code></button> = <button type="button" class="copy" title="Copy"><code>/match redraw match_id:12</code></button></p>
+<p><strong>Add players to a running match</strong>, an even number of them, the teams are redrawn<br>
+<button type="button" class="copy" title="Copy"><code>!match_add 12 @foo @bar</code></button> = <button type="button" class="copy" title="Copy"><code>/match add_players match_id:12 players:@foo @bar</code></button></p>
 <p><strong>Add a played match and its result</strong> – the <code>!</code> form is new<br>
 <button type="button" class="copy" title="Copy"><code>!match_create pickup winners: @foo @bar losers: @baz @qux</code></button><br>
 <button type="button" class="copy" title="Copy"><code>/match create queue:pickup winners:@foo @bar losers:@baz @qux</code></button></p>

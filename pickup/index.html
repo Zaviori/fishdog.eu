@@ -277,6 +277,8 @@ No picked captains? The captain is the first player in each team.</p>
 <button type="button" class="copy" title="Copy"><code>/match sub_player player1:@foo player2:@bar</code></button></p>
 <p><strong>Make the teams even again, without the captains</strong><br>
 <button type="button" class="copy" title="Copy"><code>!forceredraw 12</code></button> = <button type="button" class="copy" title="Copy"><code>/match redraw match_id:12</code></button></p>
+<p><strong>Two more players want in, make a 4v4 a 5v5</strong> (an even number of players, the teams are redrawn)<br>
+<button type="button" class="copy" title="Copy"><code>!match_add 12 @foo @bar</code></button> = <button type="button" class="copy" title="Copy"><code>/match add_players match_id:12 players:@foo @bar</code></button></p>
 <p><strong>Move Foo to the other team</strong><br>
 <button type="button" class="copy" title="Copy"><code>/match put match_id:12 player:@foo team:Team-Two</code></button></p>
 <p><strong>The match was played without the bot, add the result</strong> (winners first)<br>
