@@ -75,6 +75,7 @@ Click a command to copy it.</p>
 <a href="#admins-channel-and-season">Channel and season</a></div>
 <div><strong>Cheat sheet</strong>
 <a href="#cheat-sheet-replace-a-player-in-a-match">Replace a player in a match</a>
+<a href="#cheat-sheet-add-players-to-a-match">Add players to a match</a>
 <a href="#cheat-sheet-undo-a-match">Undo a match</a>
 <a href="#cheat-sheet-recreate-a-match">Recreate a match</a>
 <a href="#cheat-sheet-turn-autostart-on-or-off">Turn autostart on or off</a>
@@ -391,6 +392,21 @@ A moderator can redraw without them, for example if a captain was replaced:<br>
 <button type="button" class="copy" title="Copy"><code>!forceredraw 12</code></button> = <button type="button" class="copy" title="Copy"><code>/match redraw match_id:12</code></button></p>
 <p><strong>Changed your mind?</strong><br>
 Type <button type="button" class="copy" title="Copy"><code>!subme</code></button> again to stop looking for a substitute.</p>
+</section>
+<section id="cheat-sheet-add-players-to-a-match">
+<h3>Add players to a match</h3>
+<p>(moderators)<br>
+For example, two more want in and a 4v4 becomes a 5v5. The teams are redrawn right away, the captains are not asked.</p>
+<p><strong>1. Find the match number</strong><br>
+Type <button type="button" class="copy" title="Copy"><code>!matches</code></button>. You can leave the number out if it&#x27;s your own match or the only one running.</p>
+<p><strong>2. Add the players</strong><br>
+<button type="button" class="copy" title="Copy"><code>!match_add 12 @foo @bar</code></button> = <button type="button" class="copy" title="Copy"><code>/match add_players match_id:12 players:@foo @bar</code></button></p>
+<p><strong>Good to know</strong><br>
+• Add an even number of players: 2, 4, 6... A match can have 24 at most<br>
+• The new players can&#x27;t be in another match. They are removed from the queues<br>
+• During the check-in the new players have to check in too<br>
+• It works until the result is reported, so add them before you start playing<br>
+• It doesn&#x27;t work in queues where the captains pick the teams</p>
 </section>
 <section id="cheat-sheet-undo-a-match">
 <h3>Undo a match</h3>
