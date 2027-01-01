@@ -275,6 +275,8 @@ No picked captains? The captain is the first player in each team.</p>
 <button type="button" class="copy" title="Copy"><code>!forceredo 12 split @foo</code></button> = <button type="button" class="copy" title="Copy"><code>/match redo match_id:12 queue:split exclude:@foo</code></button></p>
 <p><strong>Foo is gone, put Bar in their place</strong><br>
 <button type="button" class="copy" title="Copy"><code>/match sub_player player1:@foo player2:@bar</code></button></p>
+<p><strong>Make the teams even again, without the captains</strong><br>
+<button type="button" class="copy" title="Copy"><code>!forceredraw 12</code></button> = <button type="button" class="copy" title="Copy"><code>/match redraw match_id:12</code></button></p>
 <p><strong>Move Foo to the other team</strong><br>
 <button type="button" class="copy" title="Copy"><code>/match put match_id:12 player:@foo team:Team-Two</code></button></p>
 <p><strong>The match was played without the bot, add the result</strong> (winners first)<br>
@@ -381,6 +383,10 @@ No picked captains? The captain is the first player in each team.</p>
 <p><strong>A moderator does it</strong><br>
 <button type="button" class="copy" title="Copy"><code>/match sub_player player1:@foo player2:@bar</code></button><br>
 Foo goes out, Bar comes in. Foo doesn&#x27;t have to do anything.</p>
+<p><strong>Redraw the teams after that?</strong><br>
+If the teams can be made more even, the bot asks the captains. ✅ from both redraws the teams, ❌ from one keeps them.<br>
+A moderator can redraw without them, for example if a captain was replaced:<br>
+<button type="button" class="copy" title="Copy"><code>!forceredraw 12</code></button> = <button type="button" class="copy" title="Copy"><code>/match redraw match_id:12</code></button></p>
 <p><strong>Changed your mind?</strong><br>
 Type <button type="button" class="copy" title="Copy"><code>!subme</code></button> again to stop looking for a substitute.</p>
 </section>

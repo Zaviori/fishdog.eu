@@ -23,6 +23,8 @@
   #recreate [hidden] { display: none; }
   #recreate textarea, #recreate input[type=text], #recreate select { font: inherit; font-size: .9rem; box-sizing: border-box; width: 100%; padding: .35rem .5rem; border: 1px solid #bbb; border-radius: 6px; background: transparent; color: inherit; }
   #recreate option { color: #222; background: #fff; }
+  .paste { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 1rem; }
+  .paste figure { margin: .8rem 0 0; font-size: .9rem; } .paste img { display: block; width: 100%; max-width: 22rem; height: auto; border-radius: 6px; }
   .field { display: block; margin-top: .8rem; font-size: .9rem; }
   .teams, .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1rem; margin-top: .8rem; }
   fieldset { border: 1px solid #ddd; border-radius: 6px; min-width: 0; margin: 0 0 .5rem; } legend { font-weight: 600; }
@@ -111,6 +113,8 @@ slash commands do the same thing; <code>=</code> joins the two forms. Click a co
 <p><strong>Redo a match without asking the captains</strong><br>
 <button type="button" class="copy" title="Copy"><code>!forceredo</code></button> = <button type="button" class="copy" title="Copy"><code>/match redo</code></button><br>
 <button type="button" class="copy" title="Copy"><code>!forceredo 12 split @foo</code></button> = <button type="button" class="copy" title="Copy"><code>/match redo match_id:12 queue:split exclude:@foo</code></button></p>
+<p><strong>Redraw even teams without asking the captains</strong>, for example after a captain was replaced<br>
+<button type="button" class="copy" title="Copy"><code>!forceredraw 12</code></button> = <button type="button" class="copy" title="Copy"><code>/match redraw match_id:12</code></button></p>
 <p><strong>Add a played match and its result</strong> – the <code>!</code> form is new<br>
 <button type="button" class="copy" title="Copy"><code>!match_create pickup winners: @foo @bar losers: @baz @qux</code></button><br>
 <button type="button" class="copy" title="Copy"><code>/match create queue:pickup winners:@foo @bar losers:@baz @qux</code></button></p>
@@ -174,7 +178,8 @@ slash commands do the same thing; <code>=</code> joins the two forms. Click a co
 <h2>Changes</h2>
 <section id="changes-players-and-matches">
 <h3>Players and matches</h3>
-<p>• Commands find players by display name too, with or without the @. Names with spaces go in quotes: <button type="button" class="copy" title="Copy"><code>!queue_add pickup &quot;foo bar&quot;</code></button><br>
+<p>• When a player is replaced and the teams could be more even, the bot asks both captains if the teams should be redrawn<br>
+• Commands find players by display name too, with or without the @. Names with spaces go in quotes: <button type="button" class="copy" title="Copy"><code>!queue_add pickup &quot;foo bar&quot;</code></button><br>
 • If two players have the same name, the bot asks for a mention or username instead of picking one<br>
 • <button type="button" class="copy" title="Copy"><code>!lg split</code></button> shows the queue&#x27;s last match even if a player is called split<br>
 • If a match fails because of an error, the bot says so and puts the players back in the queue if it can. Before, the match just disappeared<br>
