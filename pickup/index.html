@@ -53,6 +53,13 @@ Click a command to copy it.</p>
 <p><a href="changelog/">What's new compared to the old bot</a></p>
 <div class="layout">
 <nav aria-label="Commands">
+<div><strong>Most used by moderators</strong>
+<a href="#cheat-sheet-replace-a-player-in-a-match">Replace a player in a match</a>
+<a href="#cheat-sheet-add-players-to-a-match">Add players to a match</a>
+<a href="#cheat-sheet-undo-a-match">Undo a match</a>
+<a href="#cheat-sheet-recreate-a-match">Recreate a match</a>
+<a href="#cheat-sheet-turn-autostart-on-or-off">Turn autostart on or off</a>
+<a href="#cheat-sheet-pull-matches-from-a-queue">Pull matches from a queue</a></div>
 <div><strong>Basics</strong>
 <a href="#basics-join-and-leave-a-queue">Join and leave a queue</a></div>
 <div><strong>Everyone</strong>
@@ -73,15 +80,115 @@ Click a command to copy it.</p>
 <div><strong>Admins</strong>
 <a href="#admins-setting-up-queues">Setting up queues</a>
 <a href="#admins-channel-and-season">Channel and season</a></div>
-<div><strong>Cheat sheet</strong>
-<a href="#cheat-sheet-replace-a-player-in-a-match">Replace a player in a match</a>
-<a href="#cheat-sheet-add-players-to-a-match">Add players to a match</a>
-<a href="#cheat-sheet-undo-a-match">Undo a match</a>
-<a href="#cheat-sheet-recreate-a-match">Recreate a match</a>
-<a href="#cheat-sheet-turn-autostart-on-or-off">Turn autostart on or off</a>
-<a href="#cheat-sheet-pull-matches-from-a-queue">Pull matches from a queue</a></div>
 </nav>
 <main>
+<h2>Most used by moderators</h2>
+<section id="cheat-sheet-replace-a-player-in-a-match">
+<h3>Replace a player in a match</h3>
+<p>The new player takes the same place in the team and can&#x27;t be in another match. During the check-in the new player has to check in too.</p>
+<p><strong>The players do it themselves</strong><br>
+1. The one who leaves types <button type="button" class="copy" title="Copy"><code>!subme</code></button><br>
+2. The one who comes in types <button type="button" class="copy" title="Copy"><code>!subfor @foo</code></button> (Foo is the one leaving)</p>
+<p><strong>A moderator does it</strong><br>
+<button type="button" class="copy" title="Copy"><code>/match sub_player player1:@foo player2:@bar</code></button><br>
+Foo goes out, Bar comes in. Foo doesn&#x27;t have to do anything.</p>
+<p><strong>Redraw the teams after that?</strong><br>
+If the teams can be made more even, the bot asks the captains. ✅ from both redraws the teams, ❌ from one keeps them.<br>
+A moderator can redraw without them, for example if a captain was replaced:<br>
+<button type="button" class="copy" title="Copy"><code>!forceredraw 12</code></button> = <button type="button" class="copy" title="Copy"><code>/match redraw match_id:12</code></button></p>
+<p><strong>Changed your mind?</strong><br>
+Type <button type="button" class="copy" title="Copy"><code>!subme</code></button> again to stop looking for a substitute.</p>
+</section>
+<section id="cheat-sheet-add-players-to-a-match">
+<h3>Add players to a match</h3>
+<p>(moderators)<br>
+For example, two more want in and a 4v4 becomes a 5v5. The teams are redrawn right away, the captains are not asked.</p>
+<p><strong>1. Find the match number</strong><br>
+Type <button type="button" class="copy" title="Copy"><code>!matches</code></button>. You can leave the number out if it&#x27;s your own match or the only one running.</p>
+<p><strong>2. Add the players</strong><br>
+<button type="button" class="copy" title="Copy"><code>!match_add 12 @foo @bar</code></button> = <button type="button" class="copy" title="Copy"><code>/match add_players match_id:12 players:@foo @bar</code></button></p>
+<p><strong>Good to know</strong><br>
+• Add an even number of players: 2, 4, 6... A match can have 24 at most<br>
+• The new players can&#x27;t be in another match. They are removed from the queues<br>
+• During the check-in the new players have to check in too<br>
+• It works until the result is reported, so add them before you start playing<br>
+• It doesn&#x27;t work in queues where the captains pick the teams</p>
+</section>
+<section id="cheat-sheet-undo-a-match">
+<h3>Undo a match</h3>
+<p>(moderators)</p>
+<p><strong>1. Find the match number</strong><br>
+• In the results message: <code>Pickup(12) results</code> is match 12<br>
+• Or type <button type="button" class="copy" title="Copy"><code>!rank @foo</code></button> with someone who played: the number is in brackets after each of their latest rating changes</p>
+<p><strong>2. Undo it</strong><br>
+<button type="button" class="copy" title="Copy"><code>!undo_match 12</code></button> = <button type="button" class="copy" title="Copy"><code>/stats undo_match match_id:12</code></button><br>
+Removes the match and gives back the rating changes. There is no confirmation, so check the number first.</p>
+<p><strong>3. Allow the maps again</strong> (if they should be playable right away)<br>
+<button type="button" class="copy" title="Copy"><code>!cooldown_clear pickup rok, city</code></button></p>
+<p>Undo a wrong match before the next one is played, later rating changes are not recalculated.</p>
+<p><strong>Is the match still running?</strong> Then cancel it instead:<br>
+<button type="button" class="copy" title="Copy"><code>!matches</code></button> shows the number, <button type="button" class="copy" title="Copy"><code>!cancel_match 12</code></button> cancels it</p>
+</section>
+<section id="cheat-sheet-recreate-a-match">
+<h3>Recreate a match</h3>
+<p>(moderators)</p>
+<p>1. Undo the wrong match, see &quot;Undo a match&quot; for how to find its number:<br>
+<button type="button" class="copy" title="Copy"><code>!undo_match 12</code></button><br>
+2. Add the right result, winners first:<br>
+<button type="button" class="copy" title="Copy"><code>!match_create pickup winners: @foo @bar losers: @baz @qux</code></button><br>
+For a draw: <button type="button" class="copy" title="Copy"><code>!match_create pickup draw winners: @foo @bar losers: @baz @qux</code></button><br>
+Ratings change as after a normal match.</p>
+<div id="recreate">
+<h4>Make the commands for me</h4>
+<p>Paste the bot's match message, mark who didn't play and write who played instead.</p>
+<div class="paste">
+<label class="field">Match message
+<textarea data-id="paste" rows="12" placeholder="Tryhard has started! ..."></textarea></label>
+<figure><figcaption>Copy the whole message, from the title down to "Match id":</figcaption>
+<a href="copy-example.png"><img src="copy-example.png" width="503" height="675" loading="lazy" alt="A match message in Discord, selected from the title Tryhard has started! down to the match id at the bottom"></a></figure>
+</div>
+<p data-id="status" role="status"></p>
+<form data-id="form" hidden>
+<div data-id="teams" class="teams"></div>
+<div class="fields">
+<label class="field">Queue <input type="text" data-id="queue"></label>
+<label class="field">Result <select data-id="result"><option value="">Choose...</option><option value="0">Team 1 won</option><option value="1">Team 2 won</option><option value="draw">Draw</option></select></label>
+<label class="field">The original match is <select data-id="original"><option value="reported">already reported</option><option value="running">still running</option><option value="gone">already canceled or undone</option></select></label>
+<label class="field">Match number <input type="text" inputmode="numeric" data-id="number"></label>
+</div>
+<ul data-id="notes" role="status"></ul>
+<ol data-id="out"></ol>
+</form>
+</div>
+</section>
+<section id="cheat-sheet-turn-autostart-on-or-off">
+<h3>Turn autostart on or off</h3>
+<p>(admins)<br>
+With autostart on, a match starts by itself when the queue is full. Each queue has its own setting.</p>
+<p><strong>Turn it off</strong><br>
+<button type="button" class="copy" title="Copy"><code>!set_queue_cfg pickup {&quot;autostart&quot;: &quot;off&quot;}</code></button> = <button type="button" class="copy" title="Copy"><code>/queue set queue:pickup variable:autostart value:off</code></button></p>
+<p><strong>Start the match yourself while it&#x27;s off</strong> (moderators)<br>
+<button type="button" class="copy" title="Copy"><code>!queue_start pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/queue start queue:pickup</code></button></p>
+<p><strong>Turn it back on</strong><br>
+<button type="button" class="copy" title="Copy"><code>!set_queue_cfg pickup {&quot;autostart&quot;: &quot;on&quot;}</code></button> = <button type="button" class="copy" title="Copy"><code>/queue set queue:pickup variable:autostart value:on</code></button><br>
+If the queue is already full, the match starts right away.</p>
+</section>
+<section id="cheat-sheet-pull-matches-from-a-queue">
+<h3>Pull matches from a queue</h3>
+<p>(moderators)<br>
+For queues with autostart off, or to start before the queue is full. The bot makes the teams.</p>
+<p><strong>1. See who is waiting</strong><br>
+<button type="button" class="copy" title="Copy"><code>!who split</code></button> = <button type="button" class="copy" title="Copy"><code>/who queues:split</code></button></p>
+<p><strong>2. Pull one match with everyone in the queue</strong><br>
+<button type="button" class="copy" title="Copy"><code>!queue_start split</code></button> = <button type="button" class="copy" title="Copy"><code>/queue start queue:split</code></button></p>
+<p><strong>Or pull several matches at once</strong><br>
+<button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:8</code></button> – as many 4v4 matches as there are players for<br>
+<button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:10</code></button> – 5v5 matches<br>
+<button type="button" class="copy" title="Copy"><code>/queue split queue:split</code></button> – two equal matches<br>
+The first in the queue play first, anyone left over stays in the queue.</p>
+<p><strong>Put players of the same level in the same match</strong><br>
+<button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:8 sort_by_rating:True</code></button> – the 8 highest rated in the first match, the next 8 in the second</p>
+</section>
 <h2>Basics</h2>
 <section id="basics-join-and-leave-a-queue">
 <h3>Join and leave a queue</h3>
@@ -373,113 +480,6 @@ No picked captains? The captain is the first player in each team.</p>
 <button type="button" class="copy" title="Copy"><code>/rating reset</code></button></p>
 <p><strong>Delete all ratings, matches and stats, keep the settings</strong><br>
 <button type="button" class="copy" title="Copy"><code>/stats reset</code></button></p>
-</section>
-<h2>Cheat sheet</h2>
-<section id="cheat-sheet-replace-a-player-in-a-match">
-<h3>Replace a player in a match</h3>
-<p>The new player takes the same place in the team and can&#x27;t be in another match. During the check-in the new player has to check in too.</p>
-<p><strong>The players do it themselves</strong><br>
-1. The one who leaves types <button type="button" class="copy" title="Copy"><code>!subme</code></button><br>
-2. The one who comes in types <button type="button" class="copy" title="Copy"><code>!subfor @foo</code></button> (Foo is the one leaving)</p>
-<p><strong>A moderator does it</strong><br>
-<button type="button" class="copy" title="Copy"><code>/match sub_player player1:@foo player2:@bar</code></button><br>
-Foo goes out, Bar comes in. Foo doesn&#x27;t have to do anything.</p>
-<p><strong>Redraw the teams after that?</strong><br>
-If the teams can be made more even, the bot asks the captains. ✅ from both redraws the teams, ❌ from one keeps them.<br>
-A moderator can redraw without them, for example if a captain was replaced:<br>
-<button type="button" class="copy" title="Copy"><code>!forceredraw 12</code></button> = <button type="button" class="copy" title="Copy"><code>/match redraw match_id:12</code></button></p>
-<p><strong>Changed your mind?</strong><br>
-Type <button type="button" class="copy" title="Copy"><code>!subme</code></button> again to stop looking for a substitute.</p>
-</section>
-<section id="cheat-sheet-add-players-to-a-match">
-<h3>Add players to a match</h3>
-<p>(moderators)<br>
-For example, two more want in and a 4v4 becomes a 5v5. The teams are redrawn right away, the captains are not asked.</p>
-<p><strong>1. Find the match number</strong><br>
-Type <button type="button" class="copy" title="Copy"><code>!matches</code></button>. You can leave the number out if it&#x27;s your own match or the only one running.</p>
-<p><strong>2. Add the players</strong><br>
-<button type="button" class="copy" title="Copy"><code>!match_add 12 @foo @bar</code></button> = <button type="button" class="copy" title="Copy"><code>/match add_players match_id:12 players:@foo @bar</code></button></p>
-<p><strong>Good to know</strong><br>
-• Add an even number of players: 2, 4, 6... A match can have 24 at most<br>
-• The new players can&#x27;t be in another match. They are removed from the queues<br>
-• During the check-in the new players have to check in too<br>
-• It works until the result is reported, so add them before you start playing<br>
-• It doesn&#x27;t work in queues where the captains pick the teams</p>
-</section>
-<section id="cheat-sheet-undo-a-match">
-<h3>Undo a match</h3>
-<p>(moderators)</p>
-<p><strong>1. Find the match number</strong><br>
-• In the results message: <code>Pickup(12) results</code> is match 12<br>
-• Or type <button type="button" class="copy" title="Copy"><code>!rank @foo</code></button> with someone who played: the number is in brackets after each of their latest rating changes</p>
-<p><strong>2. Undo it</strong><br>
-<button type="button" class="copy" title="Copy"><code>!undo_match 12</code></button> = <button type="button" class="copy" title="Copy"><code>/stats undo_match match_id:12</code></button><br>
-Removes the match and gives back the rating changes. There is no confirmation, so check the number first.</p>
-<p><strong>3. Allow the maps again</strong> (if they should be playable right away)<br>
-<button type="button" class="copy" title="Copy"><code>!cooldown_clear pickup rok, city</code></button></p>
-<p>Undo a wrong match before the next one is played, later rating changes are not recalculated.</p>
-<p><strong>Is the match still running?</strong> Then cancel it instead:<br>
-<button type="button" class="copy" title="Copy"><code>!matches</code></button> shows the number, <button type="button" class="copy" title="Copy"><code>!cancel_match 12</code></button> cancels it</p>
-</section>
-<section id="cheat-sheet-recreate-a-match">
-<h3>Recreate a match</h3>
-<p>(moderators)</p>
-<p>1. Undo the wrong match, see &quot;Undo a match&quot; for how to find its number:<br>
-<button type="button" class="copy" title="Copy"><code>!undo_match 12</code></button><br>
-2. Add the right result, winners first:<br>
-<button type="button" class="copy" title="Copy"><code>!match_create pickup winners: @foo @bar losers: @baz @qux</code></button><br>
-For a draw: <button type="button" class="copy" title="Copy"><code>!match_create pickup draw winners: @foo @bar losers: @baz @qux</code></button><br>
-Ratings change as after a normal match.</p>
-<div id="recreate">
-<h4>Make the commands for me</h4>
-<p>Paste the bot's match message, mark who didn't play and write who played instead.</p>
-<div class="paste">
-<label class="field">Match message
-<textarea data-id="paste" rows="12" placeholder="Tryhard has started! ..."></textarea></label>
-<figure><figcaption>Copy the whole message, from the title down to "Match id":</figcaption>
-<a href="copy-example.png"><img src="copy-example.png" width="503" height="675" loading="lazy" alt="A match message in Discord, selected from the title Tryhard has started! down to the match id at the bottom"></a></figure>
-</div>
-<p data-id="status" role="status"></p>
-<form data-id="form" hidden>
-<div data-id="teams" class="teams"></div>
-<div class="fields">
-<label class="field">Queue <input type="text" data-id="queue"></label>
-<label class="field">Result <select data-id="result"><option value="">Choose...</option><option value="0">Team 1 won</option><option value="1">Team 2 won</option><option value="draw">Draw</option></select></label>
-<label class="field">The original match is <select data-id="original"><option value="reported">already reported</option><option value="running">still running</option><option value="gone">already canceled or undone</option></select></label>
-<label class="field">Match number <input type="text" inputmode="numeric" data-id="number"></label>
-</div>
-<ul data-id="notes" role="status"></ul>
-<ol data-id="out"></ol>
-</form>
-</div>
-</section>
-<section id="cheat-sheet-turn-autostart-on-or-off">
-<h3>Turn autostart on or off</h3>
-<p>(admins)<br>
-With autostart on, a match starts by itself when the queue is full. Each queue has its own setting.</p>
-<p><strong>Turn it off</strong><br>
-<button type="button" class="copy" title="Copy"><code>!set_queue_cfg pickup {&quot;autostart&quot;: &quot;off&quot;}</code></button> = <button type="button" class="copy" title="Copy"><code>/queue set queue:pickup variable:autostart value:off</code></button></p>
-<p><strong>Start the match yourself while it&#x27;s off</strong> (moderators)<br>
-<button type="button" class="copy" title="Copy"><code>!queue_start pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/queue start queue:pickup</code></button></p>
-<p><strong>Turn it back on</strong><br>
-<button type="button" class="copy" title="Copy"><code>!set_queue_cfg pickup {&quot;autostart&quot;: &quot;on&quot;}</code></button> = <button type="button" class="copy" title="Copy"><code>/queue set queue:pickup variable:autostart value:on</code></button><br>
-If the queue is already full, the match starts right away.</p>
-</section>
-<section id="cheat-sheet-pull-matches-from-a-queue">
-<h3>Pull matches from a queue</h3>
-<p>(moderators)<br>
-For queues with autostart off, or to start before the queue is full. The bot makes the teams.</p>
-<p><strong>1. See who is waiting</strong><br>
-<button type="button" class="copy" title="Copy"><code>!who split</code></button> = <button type="button" class="copy" title="Copy"><code>/who queues:split</code></button></p>
-<p><strong>2. Pull one match with everyone in the queue</strong><br>
-<button type="button" class="copy" title="Copy"><code>!queue_start split</code></button> = <button type="button" class="copy" title="Copy"><code>/queue start queue:split</code></button></p>
-<p><strong>Or pull several matches at once</strong><br>
-<button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:8</code></button> – as many 4v4 matches as there are players for<br>
-<button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:10</code></button> – 5v5 matches<br>
-<button type="button" class="copy" title="Copy"><code>/queue split queue:split</code></button> – two equal matches<br>
-The first in the queue play first, anyone left over stays in the queue.</p>
-<p><strong>Put players of the same level in the same match</strong><br>
-<button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:8 sort_by_rating:True</code></button> – the 8 highest rated in the first match, the next 8 in the second</p>
 </section>
 </main>
 </div>
