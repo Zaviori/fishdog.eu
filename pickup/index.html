@@ -90,7 +90,7 @@ Click a command to copy it.</p>
 1. The one who leaves types <button type="button" class="copy" title="Copy"><code>!subme</code></button><br>
 2. The one who comes in types <button type="button" class="copy" title="Copy"><code>!subfor @foo</code></button> (Foo is the one leaving)</p>
 <p><strong>A moderator does it</strong><br>
-<button type="button" class="copy" title="Copy"><code>/match sub_player player1:@foo player2:@bar</code></button><br>
+<button type="button" class="copy" title="Copy"><code>!sub_player @foo @bar</code></button> = <button type="button" class="copy" title="Copy"><code>/match sub_player player1:@foo player2:@bar</code></button><br>
 Foo goes out, Bar comes in. Foo doesn&#x27;t have to do anything.</p>
 <p><strong>Redraw the teams after that?</strong><br>
 If the teams can be made more even, the bot asks the captains. ✅ from both redraws the teams, ❌ from one keeps them.<br>
@@ -104,7 +104,7 @@ Type <button type="button" class="copy" title="Copy"><code>!subme</code></button
 <p>(moderators)<br>
 For example, two more want in and a 4v4 becomes a 5v5. The teams are redrawn right away, the captains are not asked.</p>
 <p><strong>1. Find the match number</strong><br>
-Type <button type="button" class="copy" title="Copy"><code>!matches</code></button>. You can leave the number out if it&#x27;s your own match or the only one running.</p>
+Type <button type="button" class="copy" title="Copy"><code>!matches</code></button> = <button type="button" class="copy" title="Copy"><code>/matches</code></button>. You can leave the number out if it&#x27;s your own match or the only one running.</p>
 <p><strong>2. Add the players</strong><br>
 <button type="button" class="copy" title="Copy"><code>!match_add 12 @foo @bar</code></button> = <button type="button" class="copy" title="Copy"><code>/match add_players match_id:12 players:@foo @bar</code></button></p>
 <p><strong>Good to know</strong><br>
@@ -124,19 +124,23 @@ Type <button type="button" class="copy" title="Copy"><code>!matches</code></butt
 <button type="button" class="copy" title="Copy"><code>!undo_match 12</code></button> = <button type="button" class="copy" title="Copy"><code>/stats undo_match match_id:12</code></button><br>
 Removes the match and gives back the rating changes. There is no confirmation, so check the number first.</p>
 <p><strong>3. Allow the maps again</strong> (if they should be playable right away)<br>
-<button type="button" class="copy" title="Copy"><code>!cooldown_clear pickup rok, city</code></button></p>
+<button type="button" class="copy" title="Copy"><code>!cooldown_clear pickup rok, city</code></button> = <button type="button" class="copy" title="Copy"><code>/map_cooldown_clear queue:pickup maps:rok, city</code></button></p>
 <p>Undo a wrong match before the next one is played, later rating changes are not recalculated.</p>
 <p><strong>Is the match still running?</strong> Then cancel it instead:<br>
-<button type="button" class="copy" title="Copy"><code>!matches</code></button> shows the number, <button type="button" class="copy" title="Copy"><code>!cancel_match 12</code></button> cancels it</p>
+<button type="button" class="copy" title="Copy"><code>!matches</code></button> = <button type="button" class="copy" title="Copy"><code>/matches</code></button> shows the number<br>
+<button type="button" class="copy" title="Copy"><code>!cancel_match 12</code></button> = <button type="button" class="copy" title="Copy"><code>/match report match_id:12 abort:True</code></button> cancels it</p>
 </section>
 <section id="cheat-sheet-recreate-a-match">
 <h3>Recreate a match</h3>
 <p>(moderators)</p>
 <p>1. Undo the wrong match, see &quot;Undo a match&quot; for how to find its number:<br>
-<button type="button" class="copy" title="Copy"><code>!undo_match 12</code></button><br>
+<button type="button" class="copy" title="Copy"><code>!undo_match 12</code></button> = <button type="button" class="copy" title="Copy"><code>/stats undo_match match_id:12</code></button><br>
 2. Add the right result, winners first:<br>
 <button type="button" class="copy" title="Copy"><code>!match_create pickup winners: @foo @bar losers: @baz @qux</code></button><br>
-For a draw: <button type="button" class="copy" title="Copy"><code>!match_create pickup draw winners: @foo @bar losers: @baz @qux</code></button><br>
+<button type="button" class="copy" title="Copy"><code>/match create queue:pickup winners:@foo @bar losers:@baz @qux</code></button><br>
+For a draw:<br>
+<button type="button" class="copy" title="Copy"><code>!match_create pickup draw winners: @foo @bar losers: @baz @qux</code></button><br>
+<button type="button" class="copy" title="Copy"><code>/match create queue:pickup winners:@foo @bar losers:@baz @qux draw:True</code></button><br>
 Ratings change as after a normal match.</p>
 <div id="recreate">
 <h4>Make the commands for me</h4>
@@ -182,12 +186,12 @@ For queues with autostart off, or to start before the queue is full. The bot mak
 <p><strong>2. Pull one match with everyone in the queue</strong><br>
 <button type="button" class="copy" title="Copy"><code>!queue_start split</code></button> = <button type="button" class="copy" title="Copy"><code>/queue start queue:split</code></button></p>
 <p><strong>Or pull several matches at once</strong><br>
-<button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:8</code></button> – as many 4v4 matches as there are players for<br>
-<button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:10</code></button> – 5v5 matches<br>
-<button type="button" class="copy" title="Copy"><code>/queue split queue:split</code></button> – two equal matches<br>
+<button type="button" class="copy" title="Copy"><code>!queue_split split 8</code></button> = <button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:8</code></button> – as many 4v4 matches as there are players for<br>
+<button type="button" class="copy" title="Copy"><code>!queue_split split 10</code></button> = <button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:10</code></button> – 5v5 matches<br>
+<button type="button" class="copy" title="Copy"><code>!queue_split split</code></button> = <button type="button" class="copy" title="Copy"><code>/queue split queue:split</code></button> – two equal matches<br>
 The first in the queue play first, anyone left over stays in the queue.</p>
 <p><strong>Put players of the same level in the same match</strong><br>
-<button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:8 sort_by_rating:True</code></button> – the 8 highest rated in the first match, the next 8 in the second</p>
+<button type="button" class="copy" title="Copy"><code>!queue_split split 8 rating</code></button> = <button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:8 sort_by_rating:True</code></button> – the 8 highest rated in the first match, the next 8 in the second</p>
 </section>
 <h2>Basics</h2>
 <section id="basics-join-and-leave-a-queue">
@@ -351,8 +355,8 @@ No picked captains? The captain is the first player in each team.</p>
 <p><strong>Start with the players we have</strong><br>
 <button type="button" class="copy" title="Copy"><code>!queue_start pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/queue start queue:pickup</code></button></p>
 <p><strong>20 players are waiting in split, make two 5v5 matches</strong><br>
-<button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:10</code></button><br>
-<button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:10 sort_by_rating:True</code></button> – the 10 highest rated play each other</p>
+<button type="button" class="copy" title="Copy"><code>!queue_split split 10</code></button> = <button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:10</code></button><br>
+<button type="button" class="copy" title="Copy"><code>!queue_split split 10 rating</code></button> = <button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:10 sort_by_rating:True</code></button> – the 10 highest rated play each other</p>
 <p><strong>Empty a queue, or all of them</strong><br>
 <button type="button" class="copy" title="Copy"><code>/queue clear queue:pickup</code></button><br>
 <button type="button" class="copy" title="Copy"><code>/queue clear</code></button></p>
@@ -380,7 +384,7 @@ No picked captains? The captain is the first player in each team.</p>
 <button type="button" class="copy" title="Copy"><code>!forceredo</code></button> = <button type="button" class="copy" title="Copy"><code>/match redo</code></button><br>
 <button type="button" class="copy" title="Copy"><code>!forceredo 12 split @foo</code></button> = <button type="button" class="copy" title="Copy"><code>/match redo match_id:12 queue:split exclude:@foo</code></button></p>
 <p><strong>Foo is gone, put Bar in their place</strong><br>
-<button type="button" class="copy" title="Copy"><code>/match sub_player player1:@foo player2:@bar</code></button></p>
+<button type="button" class="copy" title="Copy"><code>!sub_player @foo @bar</code></button> = <button type="button" class="copy" title="Copy"><code>/match sub_player player1:@foo player2:@bar</code></button></p>
 <p><strong>Make the teams even again, without the captains</strong><br>
 <button type="button" class="copy" title="Copy"><code>!forceredraw 12</code></button> = <button type="button" class="copy" title="Copy"><code>/match redraw match_id:12</code></button></p>
 <p><strong>Two more players want in, make a 4v4 a 5v5</strong> (an even number of players, the teams are redrawn)<br>

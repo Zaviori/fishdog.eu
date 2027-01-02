@@ -110,6 +110,8 @@ slash commands do the same thing; <code>=</code> joins the two forms. Click a co
 <h2>Moderators</h2>
 <section id="moderators-matches">
 <h3>Matches</h3>
+<p><strong>Replace a player in a match</strong> – the <code>!</code> form is new<br>
+<button type="button" class="copy" title="Copy"><code>!sub_player @foo @bar</code></button> = <button type="button" class="copy" title="Copy"><code>/match sub_player player1:@foo player2:@bar</code></button></p>
 <p><strong>Redo a match without asking the captains</strong><br>
 <button type="button" class="copy" title="Copy"><code>!forceredo</code></button> = <button type="button" class="copy" title="Copy"><code>/match redo</code></button><br>
 <button type="button" class="copy" title="Copy"><code>!forceredo 12 split @foo</code></button> = <button type="button" class="copy" title="Copy"><code>/match redo match_id:12 queue:split exclude:@foo</code></button></p>
@@ -134,6 +136,8 @@ slash commands do the same thing; <code>=</code> joins the two forms. Click a co
 <button type="button" class="copy" title="Copy"><code>/queue remove_player player:@foo queues:pickup</code></button> – one at a time</p>
 <p><strong>Start a queue with the players in it</strong><br>
 <button type="button" class="copy" title="Copy"><code>!queue_start pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/queue start queue:pickup</code></button></p>
+<p><strong>Pull several matches at once</strong>, here 4v4 – the <code>!</code> form is new<br>
+<button type="button" class="copy" title="Copy"><code>!queue_split split 8</code></button> = <button type="button" class="copy" title="Copy"><code>/queue split queue:split group_size:8</code></button></p>
 <p><strong>Get the queue&#x27;s settings by DM</strong><br>
 <button type="button" class="copy" title="Copy"><code>!queue_show pickup</code></button> = <button type="button" class="copy" title="Copy"><code>/queue show queue:pickup</code></button></p>
 </section>
